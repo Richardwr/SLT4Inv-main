@@ -1,8 +1,0 @@
-================================================================================
-Model: deepseek-v4-pro
-Dataset：LIG-ComplexBench
-Begin 204.c...
------------------------------------------------------------------------------------------------------------------
-Iteration Num. : 1
-Error: ValueError('No candidate invariant found in LLM response.')
-the total time cost:66.98s

@@ -1,8 +1,0 @@
-================================================================================
-Model: claude-sonnet-4-6
-Dataset：LIG-ComplexBench
-Begin 43.c...
------------------------------------------------------------------------------------------------------------------
-Iteration Num. : 1
-Error: RuntimeError('PermissionDeniedError("Error code: 403 - {\'error\': {\'message\': \'预扣费额度失败, 用户剩余额度: ＄0.467970, 需要预扣费额度: ＄0.766974 (request id: 202606301004421722463428268d9d6e4xZX9GT)\', \'type\': \'new_api_error\', \'param\': \'\', \'code\': \'insufficient_user_quota\'}}")')
-the total time cost:3.51s

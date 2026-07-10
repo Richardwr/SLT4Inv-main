@@ -1,8 +1,0 @@
-================================================================================
-Model: gpt-4o
-Dataset：LIG-ComplexBench
-Begin 261.c...
------------------------------------------------------------------------------------------------------------------
-Iteration Num. : 1
-Error: RuntimeError('Prompt is too long even after splitting for the first pass: estimated 132562 tokens, limit 124000.')
-the total time cost:0.32s

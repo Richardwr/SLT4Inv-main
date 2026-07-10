@@ -1,8 +1,0 @@
-================================================================================
-Model: gpt-4o
-Dataset：LIG-ComplexBench
-Begin 353.c...
------------------------------------------------------------------------------------------------------------------
-Iteration Num. : 1
-Error: ValueError('No candidate invariant found in LLM response.')
-the total time cost:6.49s

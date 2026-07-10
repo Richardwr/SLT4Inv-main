@@ -1,8 +1,0 @@
-================================================================================
-Model: glm-5.1
-Dataset：LIG-ComplexBench
-Begin 150.c...
------------------------------------------------------------------------------------------------------------------
-Iteration Num. : 1
-Error: ValueError('No candidate invariant found in LLM response.')
-the total time cost:91.70s
