@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 157.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int k; 0 <= k && k < i ==> dst[k] == src[k]))
+Convert to SMT-Lib2:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select dst k) (select src k))))))
+Verification:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select dst k) (select src k))))))
+Verification Successfully
+the total time cost:57.43s

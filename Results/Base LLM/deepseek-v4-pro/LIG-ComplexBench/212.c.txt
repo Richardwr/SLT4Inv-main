@@ -1,0 +1,30 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 212.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (i >= -1) && (ok == true) && (forall int j; (i < j && j < n) ==> (tree[j].subtree_size > 0)) && (forall int j; (i < j && j < n) ==> (tree[j].subtree_size == 1 + (tree[j].left < n ? tree[tree[j].left].subtree_size : 0) + (tree[j].right < n ? tree[tree[j].right].subtree_size : 0))) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert( (i >= -1) && (i < n) && (ok == true) && (forall int j; (!((i < j) && (j < n)) || (tree[j].subtree_size > 0))) && (forall int j; (!((i < j) && (j < n)) || (tree[j].subtree_size == 1 + (tree[j].left < n ? tree[tree[j].left].subtree_size : 0) + (tree[j].right < n ? tree[tree[j].right].subtree_size : 0)))) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 84.0 seconds.
+the total time cost:300.10s

@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 300.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= g && g <= ng && 0 <= k && k <= ni && grand_total >= 0 && active_total >= 0 && grand_total <= g * ni && active_total <= g * ni)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (<= 0 g) (<= g ng)) (<= 0 k)) (<= k ni)) (>= grand_total 0)) (>= active_total 0)) (<= grand_total (* g ni))) (<= active_total (* g ni))))
+Verification:
+(assert (and (and (and (and (and (and (and (<= 0 g) (<= g ng)) (<= 0 k)) (<= k ni)) (>= grand_total 0)) (>= active_total 0)) (<= grand_total (* g ni))) (<= active_total (* g ni))))
+Verification Successfully
+the total time cost:44.41s

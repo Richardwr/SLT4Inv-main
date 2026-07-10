@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 97.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && sum == i * m && (\forall int x, y; (0 <= x && x < n && 0 <= y && y < m) ==> a[x][y] == 1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && sum == i * m)
+Convert to SMT-Lib2:
+(assert (and (and (<= 0 i) (<= i n)) (= sum (* i m))))
+Verification:
+(assert (and (and (<= 0 i) (<= i n)) (= sum (* i m))))
+Verification Successfully
+the total time cost:159.43s

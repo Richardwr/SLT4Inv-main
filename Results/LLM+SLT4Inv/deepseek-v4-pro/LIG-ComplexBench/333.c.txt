@@ -1,0 +1,47 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 333.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(k >= 1 && k <= 10 && (forall int j; 0 <= j && j < n ==> sp.st[0][j] == a[j]))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(k >= 1 && k <= 10 && sp.built >= 0 && (forall int j; !(0 <= j && j < n) || sp.st[0][j] == a[j]))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(k >= 1 && k <= 10 && sp.built >= 0)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(k >= 1 && k <= 10)
+Convert to SMT-Lib2:
+(assert (and (>= k 1) (<= k 10)))
+Verification:
+(assert (and (>= k 1) (<= k 10)))
+Verification Successfully
+the total time cost:269.76s

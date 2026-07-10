@@ -1,0 +1,36 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 19.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= 3600000 && A >= -100.f && A <= 100.f && B >= -100.f && B <= 100.f && X >= -100.f && X <= 100.f)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= 3600000 && A >= -20.0f && A <= 20.0f && B >= -20.0f && B <= 20.0f && X >= -20.0f && X <= 20.0f)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= 3600000 && A >= -20.0 && A <= 20.0 && B >= -20.0 && B <= 20.0 && X >= -20.0 && X <= 20.0)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i 3600000)) (>= A (- 0 20.0))) (<= A 20.0)) (>= B (- 0 20.0))) (<= B 20.0)) (>= X (- 0 20.0))) (<= X 20.0)))
+Verification:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i 3600000)) (>= A (- 0 20.0))) (<= A 20.0)) (>= B (- 0 20.0))) (<= B 20.0)) (>= X (- 0 20.0))) (<= X 20.0)))
+Verification Successfully
+the total time cost:33.96s

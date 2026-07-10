@@ -1,0 +1,36 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 296.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i <= n && valid_count == i && score_sum == 3 * i && all_valid == 1 && (\forall int k; (0 <= k && k < n) ==> vc[k].init == 1 && vc[k].consec == 1 && vc[k].safety == 1) && (\forall int k; (0 <= k && k < i) ==> vc[k].score == 3 && vc[k].valid == 1) && (\forall int k; (i <= k && k < n) ==> vc[k].score == 0 && vc[k].valid == 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && valid_count == i && score_sum == 3 * i && all_valid == 1 && (\forall int k; !(0 <= k && k < n) || (vc[k].init == 1 && vc[k].consec == 1 && vc[k].safety == 1)) && (\forall int k; !(0 <= k && k < i) || (vc[k].score == 3 && vc[k].valid == 1)) && (\forall int k; !(i <= k && k < n) || (vc[k].score == 0 && vc[k].valid == 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(0 <= i && i <= n && valid_count == i && score_sum == 3 * i && all_valid == 1)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid 1)))
+Verification:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid 1)))
+Verification Successfully
+the total time cost:234.25s

@@ -1,0 +1,616 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 40.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m) && (j >= 0 && j <= m))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (* i m))) (and (>= j 0) (<= j m))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (* i m))) (and (>= j 0) (<= j m))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j! = 3,
+ m! = 3,
+ j = 2,
+ i = 1,
+ n = 4,
+ m = 3,
+ k = 3,
+ n! = 4,
+ k! = 4,
+ i! = 2]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m + j) && (j >= 0 && j <= m))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j = 0,
+ j! = 1,
+ i! = 6,
+ i = 5,
+ k! = 6,
+ m = 1,
+ m! = 1,
+ n! = 6,
+ n = 6,
+ k = 5]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m + j) && (j >= 0 && j <= m) && ((j < m) || (j == m && i < n)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (< j m) (and (= j m) (< i n)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (< j m) (and (= j m) (< i n)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j! = 2,
+ i = 0,
+ m = 5,
+ k! = 2,
+ n! = 0,
+ i! = 1,
+ n = 0,
+ k = 1,
+ j = 1,
+ m! = 5]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && ((i < n) || (i == n && j == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (or (< i n) (and (= i n) (= j 0)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (or (< i n) (and (= i n) (= j 0)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ i! = 5,
+ j = 0,
+ n! = 6,
+ k = 4,
+ m! = 1,
+ k! = 5,
+ n = 6,
+ i = 4,
+ j! = 1,
+ m = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ k! = 7,
+ j! = 1,
+ n! = 3,
+ j = 0,
+ i = 1,
+ i! = 2,
+ n = 3,
+ m = 6,
+ k = 6,
+ m! = 6]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k >= i * m) && (k <= i * m + j) && (j <= m))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (>= k (* i m))) (<= k (+ (* i m) j))) (<= j m)))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (>= k (* i m))) (<= k (+ (* i m) j))) (<= j m)))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ i! = 5,
+ n! = 4,
+ i = 4,
+ m! = 1,
+ k! = 5,
+ n = 4,
+ j = 0,
+ k = 4,
+ m = 1,
+ j! = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ n = 3,
+ j! = 2,
+ j = 1,
+ k! = 5,
+ i = 1,
+ n! = 3,
+ m = 3,
+ k = 4,
+ m! = 3,
+ i! = 2]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m) && (j == 0 || (j > 0 && j <= m && k == i * m + j)))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (* i m))) (or (= j 0) (and (and (> j 0) (<= j m)) (= k (+ (* i m) j))))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (= k (* i m))) (or (= j 0) (and (and (> j 0) (<= j m)) (= k (+ (* i m) j))))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ m! = 1,
+ n = 1,
+ m = 1,
+ i! = 2,
+ n! = 1,
+ j = 0,
+ i = 1,
+ k! = 2,
+ j! = 1,
+ k = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k >= i * m) && ((j >= 0 && j <= m) && (i < n || (i == n && j == 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (>= k (* i m))) (and (and (>= j 0) (<= j m)) (or (< i n) (and (= i n) (= j 0))))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (>= k (* i m))) (and (and (>= j 0) (<= j m)) (or (< i n) (and (= i n) (= j 0))))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ m = 1,
+ i = 4,
+ n = 5,
+ m! = 1,
+ i! = 5,
+ k = 5,
+ j! = 1,
+ n! = 5,
+ j = 0,
+ k! = 6]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m + j) && (j >= 0 && j <= m) && (i < n || (i == n && j == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (< i n) (and (= i n) (= j 0)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (< i n) (and (= i n) (= j 0)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j! = 3,
+ n = 3,
+ m = 5,
+ j = 2,
+ k = 2,
+ k! = 3,
+ n! = 3,
+ i = 0,
+ m! = 5,
+ i! = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k == i * m + j) && (j >= 0 && j <= m) && ((j == 0) || (j > 0 && i < n)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (= j 0) (and (> j 0) (< i n)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= k (+ (* i m) j))) (and (>= j 0) (<= j m))) (or (= j 0) (and (> j 0) (< i n)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j = 3,
+ i! = 1,
+ k! = 4,
+ j! = 4,
+ n! = 4,
+ m! = 4,
+ m = 4,
+ k = 3,
+ n = 4,
+ i = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (i < n || j == m))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (or (< i n) (= j m))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (or (< i n) (= j m))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ i = 0,
+ j = 2,
+ n = 5,
+ n! = 5,
+ m = 7,
+ m! = 7,
+ k = 2,
+ i! = 1,
+ k! = 3,
+ j! = 3]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (k >= 0) && ((i < n && j >= 0 && j <= m && k == i * m + j) || (i == n && j == 0 && k == n * m)))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (>= k 0)) (or (and (and (and (< i n) (>= j 0)) (<= j m)) (= k (+ (* i m) j))) (and (and (= i n) (= j 0)) (= k (* n m))))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (>= k 0)) (or (and (and (and (< i n) (>= j 0)) (<= j m)) (= k (+ (* i m) j))) (and (and (= i n) (= j 0)) (= k (* n m))))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ i = 6,
+ m = 1,
+ m! = 1,
+ j = 0,
+ k! = 7,
+ i! = 7,
+ n = 6,
+ k = 6,
+ n! = 6,
+ j! = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j! = 9,
+ i! = 414,
+ k! = 4965,
+ m! = 12,
+ i = 413,
+ j = 8,
+ n! = 8606,
+ m = 12,
+ n = 8606,
+ k = 4964]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((i >= 0 && i <= n) && ((i < n && j >= 0 && j <= m && k == i * m + j) || (i == n && j == m && k == i * m)) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (or (and (and (and (< i n) (>= j 0)) (<= j m)) (= k (+ (* i m) j))) (and (and (= i n) (= j m)) (= k (* i m))))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (or (and (and (and (< i n) (>= j 0)) (<= j m)) (= k (+ (* i m) j))) (and (and (= i n) (= j m)) (= k (* i m))))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ n = 1631,
+ i = 607,
+ i! = 608,
+ m! = 12,
+ n! = 1631,
+ j = 10,
+ m = 12,
+ k! = 7295,
+ k = 7294,
+ j! = 11]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[n = 10,
+ j! = 1,
+ m = 10,
+ i = 10,
+ i! = 11,
+ j = 0,
+ NULL = 0,
+ k = 100,
+ m! = 10,
+ k! = 101,
+ n! = 10,
+ pre-f = [else ->
+          And(Var(4) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(3))],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(1),
+                   Var(9) == Store(Var(3), Var(0), Var(2)),
+                   Var(10) == Store(Var(4), Var(0), -Var(2)),
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(3)[Var(0)] + Var(4)[Var(0)]),
+                   Var(6) == Var(0) + 1,
+                   Var(6) == Var(0) + 1,
+                   Var(7) == Var(1),
+                   Var(8) == Var(2)))],
+ inv-f = [else ->
+          And(And(And(And(Var(0) >= 0, Var(0) <= Var(3)),
+                      ToReal(Var(1)) ==
+                      ToReal(Var(0)*(Var(0) - 1))/ToReal(2)),
+                  ToReal(Var(2)) ==
+                  ToReal(0 - Var(0)*(Var(0) - 1))/ToReal(2)),
+              ForAll(l,
+                     Implies(And(l >= 0, l < Var(1)),
+                             ToReal(Var(5)[l]) ==
+                             ToReal(l*(l - 1))/ToReal(2))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2))),
+              Not(And(Not(Var(2) < 10),
+                      Not(Not(Var(1) == 1)))))],
+ pre-f = [else -> And(Var(0) == Var(1))],
+ pre-f = [else ->
+          And(Var(10) == 100000,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 1,
+              Var(0) == Var(13),
+              Var(1) == Var(10),
+              Var(2) == Var(7),
+              Var(3) == Var(8),
+              Var(4) == Var(9))],
+ trans-f = [else ->
+            Or(And(Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)),
+               And(Var(1) < 10000,
+                   And(Var(1) > 10*Var(3),
+                       Var(2) >= 100*Var(0)),
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 100,
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 1,
+                   Var(5) == -Var(1),
+                   Var(7) == Var(3) + 1,
+                   Var(6) == Var(2) + 10),
+               And(Var(1) < 10000,
+                   Not(And(Var(1) > 10*Var(3),
+                           Var(2) >= 100*Var(0))),
+                   Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)))],
+ pre-f = [else ->
+          And(Var(12) == 0,
+              And(Var(7) < 10000, Var(7) > -10000),
+              And(Var(9) < 10000, Var(9) > -10000),
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(15),
+              Var(1) == Var(7),
+              Var(2) == Var(12),
+              Var(3) == Var(9),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(2) < Var(0),
+                   Var(4) ==
+                   Store(Var(1),
+                         Var(2),
+                         (Var(2) - 1)*(Var(2) + 1)),
+                   Var(5) == Var(2) + 1,
+                   Var(4) ==
+                   Store(Var(1),
+                         Var(2),
+                         Var(1)[Var(2)] - Var(2)*Var(2)),
+                   Var(5) == Var(2) + 1,
+                   Var(5) == Var(2) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(And(0 <= Var(3), Var(3) <= 1000),
+              Var(0) == Var(3),
+              Var(1) == Var(4),
+              Var(2) == Var(5))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0), Var(1) == Var(1))),
+              Not(And(Not(Var(0) < 3000000),
+                      Not(And(Var(1) >= -1000,
+                              Var(1) <= 1000)))))],
+ pre-f = [else ->
+          And(Var(2) > 1,
+              Var(4) == 0,
+              Var(5) == 0,
+              Var(6) == 0,
+              Var(0) == Var(2),
+              Var(1) == Var(3))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3))),
+              Not(And(Not(Var(0) < Var(3)),
+                      Not(Var(2) <= Var(3)))))],
+ pre-f = [else ->
+          And(Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(6),
+              Var(2) == Var(7),
+              Var(3) == Var(13),
+              Var(4) == Var(10))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(0) < Var(3)),
+                      Not(Var(2) >= 0))))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(0) <= 3*Var(1),
+                   Var(5) == Store(Var(2), 3*Var(0), 0),
+                   Var(5) == Store(Var(2), 3*Var(0) + 1, 0),
+                   Var(5) == Store(Var(2), 3*Var(0) + 2, 0),
+                   Var(3) == Var(0) + 1,
+                   Var(3) == Var(0) + 1,
+                   Var(4) == Var(1)))],
+ pre-f = [else ->
+          And(Var(8) == 0,
+              Var(9) == 0,
+              Var(7) > 0,
+              Var(5) > 0,
+              Var(0) == Var(8),
+              Var(1) == Var(5),
+              Var(2) == Var(9),
+              Var(3) == Var(7))],
+ inv-f = [else ->
+          And(And(And(And(Var(0) >= 0, Var(0) <= Var(2)),
+                      Var(2) == 100000),
+                  ToReal(Var(1)) ==
+                  ToReal(0 - Var(0)*(Var(0) - 1))/ToReal(2)),
+              ForAll(t,
+                     Implies(And(t >= 0, t < Var(1)),
+                             ToReal(Var(4)[t]) ==
+                             ToReal(0 - t*(t - 1))/ToReal(2))))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(Var(3) >= 0,
+                                      Var(3) <= 1000001),
+                                  Var(0) >= ToReal(0) - 1),
+                              Var(0) <= 1),
+                          Var(1) >= ToReal(0) - 1),
+                      Var(1) <= 1),
+                  Var(2) >= ToReal(0) - 10000),
+              Var(2) <= 10000)],
+ inv-f = [else ->
+          And(And(And(And(Var(0) >= 0, Var(0) <= Var(1)),
+                      Var(1) == 100000),
+                  ForAll(t,
+                         Implies(And(t >= 0, t < Var(1)),
+                                 Var(5)[t] == 3))),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000) && (i < n || j == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (= j 0))))
+Verification:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (= j 0))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ m! = 6439,
+ j = 6219,
+ n = 73,
+ k = 6219,
+ i = 0,
+ n! = 73,
+ k! = 6220,
+ j! = 6220,
+ m = 6439,
+ i! = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000) && (i < n || (i == n && j == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (and (= i n) (= j 0)))))
+Verification:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (and (= i n) (= j 0)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ m! = 3267,
+ i = 3,
+ i! = 4,
+ n! = 9994,
+ j = 2559,
+ j! = 2560,
+ n = 9994,
+ k = 12360,
+ m = 3267,
+ k! = 12361]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000) && (i < n || j == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (= j 0))))
+Verification:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (= j 0))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ m = 2937,
+ i! = 4,
+ i = 3,
+ j = 112,
+ k = 8923,
+ n = 6017,
+ k! = 8924,
+ m! = 2937,
+ n! = 6017,
+ j! = 113]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= m) && (k == i * m + j) && (10 <= n && n <= 10000) && (10 <= m && m <= 10000) && (i < n || (i == n && j == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (and (= i n) (= j 0)))))
+Verification:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= j 0) (<= j m))) (= k (+ (* i m) j))) (and (<= 10 n) (<= n 10000))) (and (<= 10 m) (<= m 10000))) (or (< i n) (and (= i n) (= j 0)))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0,
+ j! = 9,
+ m! = 11,
+ i = 1122,
+ m = 11,
+ n! = 4612,
+ n = 4612,
+ k! = 12351,
+ k = 12350,
+ j = 8,
+ i! = 1123]
+Reach max iteration limit: 20
+the total time cost:255.62s

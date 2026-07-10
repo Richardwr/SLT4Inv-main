@@ -1,0 +1,49 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 235.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((front >= 0) && (front <= rear) && (rear <= 100) && (seen >= 0) && (seen <= n) && (j >= 0) && (j <= n) && (u >= 0) && (u < n) && (seen == front) && (
+orall int t; (0 <= t && t < front) ==> visited[queue[t]]) && (
+orall int t; (0 <= t && t < n && visited[t]) ==> (t >= 0 && t < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((front >= 0) && (front <= rear) && (rear <= n) && (seen >= 0) && (seen <= n) && (seen == front) && (forall int t; (0 <= t && t < front) ==> visited[queue[t]]) && (forall int t; (0 <= t && t < n && visited[t]) ==> (exists int k; 0 <= k && k < rear && queue[k] == t)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((front >= 0) && (front <= rear) && (rear <= n) && (seen >= 0) && (seen <= n) && (seen == front) && (forall int t; (!(0 <= t && t < front)) || visited[queue[t]]) && (forall int t; (!(0 <= t && t < n && visited[t])) || (exists int k; (0 <= k && k < rear && queue[k] == t))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((front >= 0) && (front <= rear) && (rear <= n) && (seen >= 0) && (seen <= n) && (seen == front))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (>= seen 0)) (<= seen n)) (= seen front)))
+Verification:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (>= seen 0)) (<= seen n)) (= seen front)))
+Verification Successfully
+the total time cost:74.69s

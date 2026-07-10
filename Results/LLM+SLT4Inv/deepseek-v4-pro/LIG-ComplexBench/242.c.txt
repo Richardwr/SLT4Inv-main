@@ -1,0 +1,19 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 242.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((0 <= i && i <= n && (forall k (0 <= k && k < i) -> (gs.degree[k] == 0 && visited[k] == 0 && (forall j (0 <= j && j < n) -> adj[k][j] == (k != j))))) && (0 <= j && j <= n && (forall p (0 <= p && p < j) -> adj[i][p] == (i != p))) && (0 <= i && i <= n && gs.edges == i * (n - 1) && (forall k (0 <= k && k < i) -> gs.degree[k] == n - 1) && gs.symmetric == 1 && (forall k,l (0 <= k && k < n && 0 <= l && l < n) -> adj[k][l] == (k != l))) && (0 <= j && j <= n && gs.degree[i] == j && gs.edges == i * (n - 1) + j && gs.symmetric == 1) && (0 <= front && front <= rear && rear <= n && seen == front && (forall x (0 <= x && x < n) -> ((visited[x] == 1) == (exists p (0 <= p && p < rear && queue[p] == x))))) && (0 <= j && j <= n && (forall p (0 <= p && p < j) -> (adj[u][p] == 1 -> visited[p] == 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 139.2 seconds.
+the total time cost:300.17s

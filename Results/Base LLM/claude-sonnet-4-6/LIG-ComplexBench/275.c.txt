@@ -1,0 +1,94 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 275.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (front == 0 || (front > 0 && count > 0)) && (
+orall int t; (0 <= t && t < front) ==> (queue[t] >= 0 && queue[t] < n)) && (
+orall int t; (0 <= t && t < n && tree[t].left < n) ==> (tree[tree[t].left].depth == tree[t].depth + 1)) && (
+orall int t; (0 <= t && t < n && tree[t].right < n) ==> (tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (front == 0 || count > 0) && (forall int t; (0 <= t && t < front) ==> (queue[t] >= 0 && queue[t] < n)) && (forall int t; (0 <= t && t < n && tree[t].left < n) ==> (tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (0 <= t && t < n && tree[t].right < n) ==> (tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (front == 0 || count > 0) && (forall int t; (0 <= t && t < front) ==> (queue[t] >= 0 && queue[t] < n)) && (forall int t; (0 <= t && t < n && tree[t].left < n) ==> (tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (0 <= t && t < n && tree[t].right < n) ==> (tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (forall int t; (t < 0 || t >= front || (queue[t] >= 0 && queue[t] < n))) && (forall int t; (t < 0 || t >= n || tree[t].left >= n || tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (t < 0 || t >= n || tree[t].right >= n || tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (forall int t; (t < 0 || t >= front || (queue[t] >= 0 && queue[t] < n))) && (forall int t; (t < 0 || t >= n || tree[t].left >= n || tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (t < 0 || t >= n || tree[t].right >= n || tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (forall int t; (t < 0 || t >= front || (queue[t] >= 0 && queue[t] < n))) && (forall int t; (t < 0 || t >= n || tree[t].left >= n || tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (t < 0 || t >= n || tree[t].right >= n || tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (forall int t; (t >= 0 && t < front) ==> (queue[t] >= 0 && queue[t] < n)) && (forall int t; (t >= 0 && t < n && tree[t].left < n) ==> (tree[tree[t].left].depth == tree[t].depth + 1)) && (forall int t; (t >= 0 && t < n && tree[t].right < n) ==> (tree[tree[t].right].depth == tree[t].depth + 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (front == 0 || (front > 0 && queue[front - 1] >= 0 && queue[front - 1] < n)) && (rear == 0 || (rear > 0 && queue[rear - 1] >= 0 && queue[rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= depth_sum 0)) (or (= front 0) (and (and (> front 0) (>= (select queue (- front 1)) 0)) (< (select queue (- front 1)) n)))) (or (= rear 0) (and (and (> rear 0) (>= (select queue (- rear 1)) 0)) (< (select queue (- rear 1)) n)))))
+Verification:
+(assert (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= depth_sum 0)) (or (= front 0) (and (and (> front 0) (>= (select queue (- front 1)) 0)) (< (select queue (- front 1)) n)))) (or (= rear 0) (and (and (> rear 0) (>= (select queue (- rear 1)) 0)) (< (select queue (- rear 1)) n)))))
+Verification Successfully
+the total time cost:85.88s

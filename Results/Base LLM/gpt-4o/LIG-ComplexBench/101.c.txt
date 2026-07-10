@@ -1,0 +1,26 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 101.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (rear >= 0 && rear <= MAX_SIZE) && (
+orall int t; (0 <= t && t < rear) ==> queue[t] == t) && (full == false || rear == MAX_SIZE))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (rear >= 0 && rear <= MAX_SIZE) && (forall int t; (0 <= t && t < rear) && queue[t] == t) && (full == false || rear == MAX_SIZE))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= rear 0) (<= rear MAX_SIZE))) (forall ((t Int)) (and (and (<= 0 t) (< t rear)) (= (select queue t) t)))) (or (= full false) (= rear MAX_SIZE))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= rear 0) (<= rear MAX_SIZE))) (forall ((t Int)) (and (and (<= 0 t) (< t rear)) (= (select queue t) t)))) (or (= full false) (= rear MAX_SIZE))))
+Verification Successfully
+the total time cost:14.60s

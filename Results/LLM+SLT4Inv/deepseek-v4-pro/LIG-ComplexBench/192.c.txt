@@ -1,0 +1,52 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 192.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((top >= 0 && top <= n) && (total_score == ((n*(n+1)/2) - (top*(top+1)/2))) && (forall int k; 0 <= k && k < top -> stack[k].processed == 0) && (forall int k; top <= k && k < n -> stack[k].processed == 1) && (forall int k; 0 <= k && k < n -> stack[k].id == k) && (forall int k; 0 <= k && k < n -> stack[k].cost == 1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((top >= 0 && top <= n) && (total_score == ((n*(n+1)/2) - (top*(top+1)/2))) && (forall int k; (k < 0 || k >= top || stack[k].processed == 0)) && (forall int k; (k < top || k >= n || stack[k].processed == 1)) && (forall int k; (k < 0 || k >= n || stack[k].id == k)) && (forall int k; (k < 0 || k >= n || stack[k].cost == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((top >= 0 && top <= n) && (total_score == ((n*(n+1)/2) - (top*(top+1)/2))) && (forall int k; (k < 0 || k >= top || stack[k].processed == false)) && (forall int k; (k < top || k >= n || stack[k].processed == true)) && (forall int k; (k < 0 || k >= n || stack[k].id == k)) && (forall int k; (k < 0 || k >= n || stack[k].cost == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((top >= 0 && top <= n) && (total_score == ((n*(n+1)/2) - (top*(top+1)/2))) && (forall (int k) (k < 0 || k >= top || stack[k].processed == false)) && (forall (int k) (k < top || k >= n || stack[k].processed == true)) && (forall (int k) (k < 0 || k >= n || stack[k].id == k)) && (forall (int k) (k < 0 || k >= n || stack[k].cost == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Timeout: LLM call exceeded 53.5 seconds.
+the total time cost:300.05s

@@ -1,0 +1,226 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 321.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && (\forall int t; (t >= 0 && t < alloc_count) ==> pool.block[t].used == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert(pool.used_count + pool.free_count == n && pool.used_count == alloc_count && pool.free_count >= 0 && alloc_count >= 0 && alloc_count <= n && pool.ok == true && (pool.free_head == -1 || (pool.free_head >= 0 && pool.free_head < n)) && n >= 0 && n <= 1000 && (pool.free_head == -1 || pool.block[pool.free_head].used == false))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:173.82s

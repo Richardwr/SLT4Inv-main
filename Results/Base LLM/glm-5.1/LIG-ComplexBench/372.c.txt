@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 372.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (\forall int i; 0 <= i && i < g ==> groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok == true) && (\forall int i; 0 <= i && i < ng ==> (\forall int j; 0 <= j && j < ni ==> groups[i].item[j].value == 1 && groups[i].item[j].weight == 1 && groups[i].item[j].active == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (\forall int i; i < 0 || i >= g || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok == true)) && (\forall int i; i < 0 || i >= ng || (\forall int j; j < 0 || j >= ni || (groups[i].item[j].value == 1 && groups[i].item[j].weight == 1 && groups[i].item[j].active == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 85.2 seconds.
+the total time cost:300.10s

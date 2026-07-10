@@ -1,0 +1,226 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 249.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (gs.edges == sum(0 <= p < i, 0 <= q < n, adj[p][q] ? 1 : 0)) && (forall int p, q; (0 <= p < i && 0 <= q < n) ==> (adj[p][q] == adj[q][p] ? gs.symmetric == true : gs.symmetric == false)) && (forall int p; (0 <= p < i) ==> (gs.degree[p] == sum(0 <= q < n, adj[p][q] ? 1 : 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n && adj[p][q] == adj[q][p]) ? gs.symmetric == true : gs.symmetric == false) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n && adj[p][q] == adj[q][p]) ? gs.symmetric == true : gs.symmetric == false) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n && adj[p][q] == adj[q][p]) ? gs.symmetric == true : true) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n && adj[p][q] == adj[q][p]) ? gs.symmetric == true : true) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true) && (forall int r; (0 <= r && r < n) ? (visited[r] == false || (exists int s; (0 <= s && s < rear && queue[s] == r))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n && adj[p][q] == adj[q][p]) ? gs.symmetric == true : true) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true) && (forall int r; (0 <= r && r < n) ? (visited[r] == false || (exists int s; (0 <= s && s < rear && queue[s] == r))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p, q; (0 <= p && p < i && 0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall int p; (0 <= p && p < i) ? (forall int q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true) : true) && (gs.edges == sum(0 <= p && p < i && 0 <= q && q < n && adj[p][q] ? 1 : 0)) && (forall int p; (0 <= p && p < i) ? (gs.degree[p] == sum(0 <= q && q < n && adj[p][q] ? 1 : 0)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == ((i == 0) ? 0 : (sum((0 <= p && p < i) && (0 <= q && q < n) && adj[p][q] ? 1 : 0)))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) && (0 <= q && q < n) && adj[p][q] ? 1 : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) && (0 <= q && q < n) && adj[p][q] ? 1 : 0))) && (forall p; (0 <= p && p < n) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) && (0 <= q && q < n) && adj[p][q] ? 1 : 0))) && (forall p; (0 <= p && p < n) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0)) : 0))) && (forall p; (0 <= p && p < n) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0)) : 0))) && (forall p; (0 <= p && p < n) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < n) ? (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0)) : 0) / 2)) && (forall p; (0 <= p && p < n) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0)) : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) && adj[p][q] ? 1 : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0)) : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == 2 * (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0)) : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == 2 * (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0)) : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= n) && (forall p; (0 <= p && p < i) ? ((forall q; (0 <= q && q < n) ? (adj[p][q] == adj[q][p]) : true)) : true) && (gs.edges == 2 * (sum((0 <= p && p < i) ? (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0)) : 0))) && (forall p; (0 <= p && p < i) ? (gs.degree[p] == (sum((0 <= q && q < n) ? (adj[p][q] ? 1 : 0) : 0))) : true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:189.78s

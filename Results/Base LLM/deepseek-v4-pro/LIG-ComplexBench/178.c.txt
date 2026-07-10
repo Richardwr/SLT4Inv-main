@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 178.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (even_sum >= 0 && odd_sum >= 0 && (p != NULL ==> even_sum + odd_sum == (p->data)*(p->data - 1)/2) && (p == NULL ==> even_sum + odd_sum == n*(n-1)/2))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= even_sum 0) (>= odd_sum 0)) (=> (not (= p NULL)) (= (+ even_sum odd_sum) (/ (* (=> p data) (=> p (- data 1))) 2)))) (=> (= p NULL) (= (+ even_sum odd_sum) (/ (* n (- n 1)) 2)))))
+Verification:
+(assert (and (and (and (>= even_sum 0) (>= odd_sum 0)) (=> (not (= p NULL)) (= (+ even_sum odd_sum) (/ (* (=> p data) (=> p (- data 1))) 2)))) (=> (= p NULL) (= (+ even_sum odd_sum) (/ (* n (- n 1)) 2)))))
+Verification Successfully
+the total time cost:65.29s

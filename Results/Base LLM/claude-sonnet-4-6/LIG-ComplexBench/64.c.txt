@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 64.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= N && (\forall int t; (t >= 0 && t < i && t != z) ==> a3[t] == a1[t]))
+Convert to SMT-Lib2:
+(assert (and (and (>= i 0) (<= i N)) (forall ((t Int)) (=> (and (and (>= t 0) (< t i)) (not (= t z))) (= (select a3 t) (select a1 t))))))
+Verification:
+(assert (and (and (>= i 0) (<= i N)) (forall ((t Int)) (=> (and (and (>= t 0) (< t i)) (not (= t z))) (= (select a3 t) (select a1 t))))))
+Verification Successfully
+the total time cost:5.78s

@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 94.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && factor == 2.0 && (\forall int j; j >= 0 && j < i ==> a[j] == j * factor) && (\forall int j; j >= i && j < n ==> a[j] == j))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= factor 2.0)) (forall ((j Int)) (=> (and (>= j 0) (< j i)) (= (select a j) (* j factor))))) (forall ((j Int)) (=> (and (>= j i) (< j n)) (= (select a j) j)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= factor 2.0)) (forall ((j Int)) (=> (and (>= j 0) (< j i)) (= (select a j) (* j factor))))) (forall ((j Int)) (=> (and (>= j i) (< j n)) (= (select a j) j)))))
+Verification Successfully
+the total time cost:43.38s

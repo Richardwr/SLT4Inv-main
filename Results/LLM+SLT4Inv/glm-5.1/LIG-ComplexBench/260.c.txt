@@ -1,0 +1,8 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 260.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Error: RuntimeError('Prompt is too long even after splitting for the first pass: estimated 130651 tokens, limit 124000.')
+the total time cost:0.26s

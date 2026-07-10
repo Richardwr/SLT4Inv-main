@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 34.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(x < 0 || y > 0)
+Convert to SMT-Lib2:
+(assert (or (< x 0) (> y 0)))
+Verification:
+(assert (or (< x 0) (> y 0)))
+Verification Successfully
+the total time cost:46.12s

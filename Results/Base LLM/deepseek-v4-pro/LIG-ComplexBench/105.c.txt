@@ -1,0 +1,36 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 105.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((p != NULL ==> (p - nodes >= 0 && p - nodes < n)) && (found == (\exists int j; 0 <= j < (p != NULL ? p - nodes : n) && nodes[j].data == target)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((p == NULL || (p - nodes >= 0 && p - nodes < n)) && (found == ((p == NULL && (\exists int j; (0 <= j && j < n && nodes[j].data == target))) || (p != NULL && (\exists int j; (0 <= j && j < (p - nodes) && nodes[j].data == target))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((p == NULL || (p - nodes >= 0 && p - nodes < n)) && (found == ((p == NULL && n > 5) || (p != NULL && (p - nodes) > 5))))
+Convert to SMT-Lib2:
+(assert (and (or (= p NULL) (and (>= (- p nodes) 0) (< (- p nodes) n))) (= found (or (and (= p NULL) (> n 5)) (and (not (= p NULL)) (> (- p nodes) 5))))))
+Verification:
+(assert (and (or (= p NULL) (and (>= (- p nodes) 0) (< (- p nodes) n))) (= found (or (and (= p NULL) (> n 5)) (and (not (= p NULL)) (> (- p nodes) 5))))))
+Verification Successfully
+the total time cost:192.57s

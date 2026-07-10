@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 125.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(\forall int t; (t >= 0 && t < i) ==> input[t] == 40)
+Convert to SMT-Lib2:
+(assert (forall ((t Int)) (=> (and (>= t 0) (< t i)) (= (select input t) 40))))
+Verification:
+(assert (forall ((t Int)) (=> (and (>= t 0) (< t i)) (= (select input t) 40))))
+Verification Successfully
+the total time cost:20.43s

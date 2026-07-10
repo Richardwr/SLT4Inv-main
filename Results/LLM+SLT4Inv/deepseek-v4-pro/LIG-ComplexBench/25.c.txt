@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 25.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= j && j <= 10 && 0 <= i && i <= 9)
+Convert to SMT-Lib2:
+(assert (and (and (and (<= 0 j) (<= j 10)) (<= 0 i)) (<= i 9)))
+Verification:
+(assert (and (and (and (<= 0 j) (<= j 10)) (<= 0 i)) (<= i 9)))
+Verification Successfully
+the total time cost:76.12s

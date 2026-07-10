@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 56.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 1 && i <= 20 && (i >= 10 || sn == (i - 1) * a) && (i < 10 || sn == 9 * a))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 1) (<= i 20)) (or (>= i 10) (= sn (* (- i 1) a)))) (or (< i 10) (= sn (* 9 a)))))
+Verification:
+(assert (and (and (and (>= i 1) (<= i 20)) (or (>= i 10) (= sn (* (- i 1) a)))) (or (< i 10) (= sn (* 9 a)))))
+Verification Successfully
+the total time cost:117.99s

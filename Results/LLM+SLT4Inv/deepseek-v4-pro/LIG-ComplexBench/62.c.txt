@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 62.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((n_caracter >= 0) && (forall int k; (0 <= k && k < n_caracter) ==> (input_string[k] != '\0')))
+Convert to SMT-Lib2:
+(assert (and (>= n_caracter 0) (forall ((k Int)) (=> (and (<= 0 k) (< k n_caracter)) (not (= (select input_string k) 0))))))
+Verification:
+(assert (and (>= n_caracter 0) (forall ((k Int)) (=> (and (<= 0 k) (< k n_caracter)) (not (= (select input_string k) 0))))))
+Verification Successfully
+the total time cost:144.09s

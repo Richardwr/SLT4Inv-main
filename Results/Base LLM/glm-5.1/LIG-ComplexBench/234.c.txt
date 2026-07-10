@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 234.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && b.rear == i && b.count == i && b.top == 0 && b.ok == true && (\forall int t; (0 <= t && t < i) ==> (b.data[t].id == t && b.data[t].value == t && b.data[t].processed == false))); assert(b.front >= 0 && b.front <= n && b.rear == n && b.top == b.front && sum == b.front * (b.front + 1) / 2 && b.count == n && b.ok == true && (\forall int t; (0 <= t && t < b.front) ==> (b.data[t].id == t && b.data[t].value == t + 1 && b.data[t].processed == true)) && (\forall int t; (b.front <= t && t < n) ==> (b.data[t].id == t && b.data[t].value == t && b.data[t].processed == false))); assert(b.top >= 0 && b.top <= n && processed_count == n - b.top && b.front == n && b.rear == n && sum == n * (n + 1) / 2 && b.ok == true && (\forall int t; (b.top <= t && t < n) ==> (b.data[t].id == t && b.data[t].value == t + 1 && b.data[t].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && b.rear == i && b.count == i && b.top == 0 && b.ok == true && (∀ int t; t < 0 || t >= i || (b.data[t].id == t && b.data[t].value == t && b.data[t].processed == false))); assert(b.front >= 0 && b.front <= n && b.rear == n && b.top == b.front && sum == b.front * (b.front + 1) / 2 && b.count == n && b.ok == true && (∀ int t; t < 0 || t >= b.front || (b.data[t].id == t && b.data[t].value == t + 1 && b.data[t].processed == true)) && (∀ int t; t < b.front || t >= n || (b.data[t].id == t && b.data[t].value == t && b.data[t].processed == false))); assert(b.top >= 0 && b.top <= n && processed_count == n - b.top && b.front == n && b.rear == n && sum == n * (n + 1) / 2 && b.ok == true && (∀ int t; t < b.top || t >= n || (b.data[t].id == t && b.data[t].value == t + 1 && b.data[t].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 48.4 seconds.
+the total time cost:300.03s

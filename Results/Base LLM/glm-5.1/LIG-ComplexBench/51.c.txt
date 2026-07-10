@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 51.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(j >= 0 && k >= 0 && j <= N_COL && k <= N_LIN && (\forall int a, b; (0 <= a && a < j || (a == j && 0 <= b && b < k)) ==> matriz[a][b] <= maior))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(j >= 0 && k >= 0 && j <= N_COL && k <= N_LIN && (\forall int a; (\forall int b; !(0 <= a && a < N_COL && 0 <= b && b < N_LIN && (a < j || (a == j && b < k))) || matriz[a][b] <= maior)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= j 0) (>= k 0)) (<= j N_COL)) (<= k N_LIN)) (forall ((a Int)) (forall ((b Int)) (or (not (and (and (and (and (<= 0 a) (< a N_COL)) (<= 0 b)) (< b N_LIN)) (or (< a j) (and (= a j) (< b k))))) (<= (select (select matriz a) b) maior))))))
+Verification:
+(assert (and (and (and (and (>= j 0) (>= k 0)) (<= j N_COL)) (<= k N_LIN)) (forall ((a Int)) (forall ((b Int)) (or (not (and (and (and (and (<= 0 a) (< a N_COL)) (<= 0 b)) (< b N_LIN)) (or (< a j) (and (= a j) (< b k))))) (<= (select (select matriz a) b) maior))))))
+Verification Successfully
+the total time cost:199.86s

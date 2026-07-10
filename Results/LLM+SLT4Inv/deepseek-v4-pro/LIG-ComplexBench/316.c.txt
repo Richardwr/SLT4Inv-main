@@ -1,0 +1,36 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 316.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(st.computed == i * m && st.reachable == i * m && st.ok && i <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((st.computed == (i * m)) && (st.reachable == (i * m)) && (st.ok == true) && (i <= n))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((st_computed == i * m) && (st_reachable == i * m) && st_ok && (0 <= i) && (i <= n))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (= st_computed (* i m)) (= st_reachable (* i m))) st_ok) (<= 0 i)) (<= i n)))
+Verification:
+(assert (and (and (and (and (= st_computed (* i m)) (= st_reachable (* i m))) st_ok) (<= 0 i)) (<= i n)))
+Verification Successfully
+the total time cost:267.57s

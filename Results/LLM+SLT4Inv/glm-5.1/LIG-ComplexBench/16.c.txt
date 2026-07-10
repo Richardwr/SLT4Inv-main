@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 16.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= 3000000 && x >= -1000 && x <= 1000)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i 3000000)) (>= x (- 0 1000))) (<= x 1000)))
+Verification:
+(assert (and (and (and (>= i 0) (<= i 3000000)) (>= x (- 0 1000))) (<= x 1000)))
+Verification Successfully
+the total time cost:108.52s

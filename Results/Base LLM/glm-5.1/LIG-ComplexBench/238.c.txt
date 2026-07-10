@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 238.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && 0 <= j && j <= m && st.nonnegative == true && st.total == m*i*(i-1)/2 + i*m*(m-1)/2 + i*j + j*(j-1)/2 && st.row_sum[i] == i*j + j*(j-1)/2 && (\forall int x; (0 <= x && x < i) ==> st.row_sum[x] == m*x + m*(m-1)/2) && (\forall int y; (0 <= y && y < j) ==> st.col_sum[y] == i*(i-1)/2 + i*y + i + y) && (\forall int y; (j <= y && y < m) ==> st.col_sum[y] == i*(i-1)/2 + i*y) && (\forall int x; (0 <= x && x < i) ==> (\forall int y; (0 <= y && y < m) ==> a[x][y] == x + y)) && (\forall int y; (0 <= y && y < j) ==> a[i][y] == i + y))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 173.2 seconds.
+the total time cost:300.11s

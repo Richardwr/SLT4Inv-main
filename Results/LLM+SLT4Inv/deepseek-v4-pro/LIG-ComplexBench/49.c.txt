@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 49.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert ((i >= 0 && i <= MAX) && (j == MAX-1 - i) && (\forall int k; ((0 <= k && k < MAX)) ==> (str2[k] == str1[MAX-1 - k])))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i MAX)) (= j (- (- MAX 1) i))) (forall ((k Int)) (=> (and (<= 0 k) (< k MAX)) (= (select str2 k) (select str1 (- (- MAX 1) k)))))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i MAX)) (= j (- (- MAX 1) i))) (forall ((k Int)) (=> (and (<= 0 k) (< k MAX)) (= (select str2 k) (select str1 (- (- MAX 1) k)))))))
+Verification Successfully
+the total time cost:52.95s

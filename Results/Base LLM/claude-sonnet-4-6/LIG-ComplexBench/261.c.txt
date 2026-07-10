@@ -1,0 +1,70 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 261.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && (n > 0 ==> queue[0] == 0) && (
+orall int t; (0 <= t && t < front) ==> (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && ((n > 0) || (queue[0] != 0)) && ((n <= 0) || (queue[0] == 0)) && (forall int t; ((t < 0 || t >= front) || (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && ((n <= 0) || (queue[0] == 0)) && (forall int t; ((t >= 0 && t < front) ==> (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && ((n <= 0) || (queue[0] == 0)) && (forall int t; (!(t >= 0 && t < front) || (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && ((n <= 0) || (queue[0] == 0)) && (forall int t; ((t < 0 || t >= front) || (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count >= 0 && count <= n && depth_sum >= 0 && ok == true && ((n <= 0) || (rear > 0 && queue[0] == 0)) && (forall int t; ((t < 0 || t >= rear) || (queue[t] >= 0 && queue[t] < n))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= count 0)) (<= count n)) (>= depth_sum 0)) (= ok true)) (or (<= n 0) (and (> rear 0) (= (select queue 0) 0)))) (forall ((t Int)) (or (or (< t 0) (>= t rear)) (and (>= (select queue t) 0) (< (select queue t) n))))))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= count 0)) (<= count n)) (>= depth_sum 0)) (= ok true)) (or (<= n 0) (and (> rear 0) (= (select queue 0) 0)))) (forall ((t Int)) (or (or (< t 0) (>= t rear)) (and (>= (select queue t) 0) (< (select queue t) n))))))
+Verification Successfully
+the total time cost:68.10s

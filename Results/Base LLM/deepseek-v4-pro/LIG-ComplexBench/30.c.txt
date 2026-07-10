@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 30.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && a + b == 3 * i)
+Convert to SMT-Lib2:
+(assert (and (and (>= i 0) (<= i n)) (= (+ a b) (* 3 i))))
+Verification:
+(assert (and (and (>= i 0) (<= i n)) (= (+ a b) (* 3 i))))
+Verification Successfully
+the total time cost:11.11s

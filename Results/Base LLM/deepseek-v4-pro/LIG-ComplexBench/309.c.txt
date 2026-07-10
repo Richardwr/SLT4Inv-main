@@ -1,0 +1,52 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 309.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (\forall int i; ((0 <= i && i < g)) ==> (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok == true)) && (\forall int i; ((g <= i && i < ng)) ==> (groups[i].sum == 0 && groups[i].weight_sum == 0 && groups[i].active_count == 0 && groups[i].ok == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((g >= 0) && (g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (\forall int i; (!(0 <= i && i < g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok))) && (\forall int i; (!(g <= i && i < ng) || (groups[i].sum == 0 && groups[i].weight_sum == 0 && groups[i].active_count == 0 && groups[i].ok))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((g >= 0) && (g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall int i; (!(0 <= i && i < g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok))) && (forall int i; (!(g <= i && i < ng) || (groups[i].sum == 0 && groups[i].weight_sum == 0 && groups[i].active_count == 0 && groups[i].ok))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((g >= 0) && (g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall i; (!(0 <= i && i < g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok))) && (forall i; (!(g <= i && i < ng) || (groups[i].sum == 0 && groups[i].weight_sum == 0 && groups[i].active_count == 0 && groups[i].ok))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Timeout: LLM call exceeded 47.2 seconds.
+the total time cost:300.06s

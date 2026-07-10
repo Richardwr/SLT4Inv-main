@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 310.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= count <= n && ok == true && max_depth >= 0 && p == ((count < n) ? &nodes[count] : 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= count && count <= n && ok == true && max_depth >= 0 && ((count < n && p == &nodes[count]) || (count >= n && p == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 count) (<= count n)) (= ok true)) (>= max_depth 0)) (or (and (< count n) (= p (select nodes count))) (and (>= count n) (= p 0)))))
+Verification:
+(assert (and (and (and (and (<= 0 count) (<= count n)) (= ok true)) (>= max_depth 0)) (or (and (< count n) (= p (select nodes count))) (and (>= count n) (= p 0)))))
+Verification Successfully
+the total time cost:235.42s

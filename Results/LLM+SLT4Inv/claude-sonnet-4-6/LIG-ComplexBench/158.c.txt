@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 158.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(left >= 0 && right >= 0 && left <= n && right < n && left + right == n - 1)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= left 0) (>= right 0)) (<= left n)) (< right n)) (= (+ left right) (- n 1))))
+Verification:
+(assert (and (and (and (and (>= left 0) (>= right 0)) (<= left n)) (< right n)) (= (+ left right) (- n 1))))
+Verification Successfully
+the total time cost:11.60s

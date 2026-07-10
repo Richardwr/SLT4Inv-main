@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 15.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0) && (i <= 3000000) && (x == 0.0) && (buf == 0.0))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i 3000000)) (= x 0.0)) (= buf 0.0)))
+Verification:
+(assert (and (and (and (>= i 0) (<= i 3000000)) (= x 0.0)) (= buf 0.0)))
+Verification Successfully
+the total time cost:42.13s

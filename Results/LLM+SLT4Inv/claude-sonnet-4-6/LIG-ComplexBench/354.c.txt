@@ -1,0 +1,38 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 354.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((g >= 0 && g <= ng) && (k >= 0 && k <= ni) && (grand_total >= 0) && (active_total >= 0) && (grand_total <= ng * ni) && (active_total <= ng * ni) && (g < ng || grand_total == ng * ni) && (g < ng || active_total == ng * ni) && (assert (
+orall int i; (i >= 0 && i < g) ==> (groups[i].sum >= 0 && groups[i].weight_sum >= 0 && groups[i].active_count >= 0 && groups[i].active_count <= ni))) && (assert (
+orall int i; (i >= 0 && i < g && k >= ni) ==> (groups[i].sum == groups[i].active_count && groups[i].weight_sum == groups[i].active_count))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((g >= 0 && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (g < ng ==> (k >= 0 && k <= ni)) && (g < ng ==> (grand_total == g * ni + groups[g].sum)) && (g < ng ==> (active_total == g * ni + groups[g].active_count)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((g >= 0 && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification Successfully
+the total time cost:68.23s

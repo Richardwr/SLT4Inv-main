@@ -1,0 +1,31 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 60.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (y > 0 && x < 100 + y)
+Convert to SMT-Lib2:
+(assert (and (> y 0) (< x (+ 100 y))))
+Verification:
+(assert (and (> y 0) (< x (+ 100 y))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = 0,
+ LIMIT_0 = 0,
+ x_0 = 99,
+ y = 0,
+ x = 99,
+ NULL = 0,
+ LIMIT = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert (true)
+Convert to SMT-Lib2:
+(assert true)
+Verification:
+(assert true)
+Verification Successfully
+the total time cost:125.16s

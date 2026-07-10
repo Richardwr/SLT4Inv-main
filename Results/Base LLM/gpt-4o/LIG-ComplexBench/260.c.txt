@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 260.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((\\forall struct Node *p; p != NULL ==> (p->tag >= 0 && p->tag < count)) && count >= 0 && count <= n && marked >= 0 && marked <= count)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (forall ((p Int)) (=> (not (= p NULL)) (=> p (=> (and (>= tag 0) p) (< tag count))))) (>= count 0)) (<= count n)) (>= marked 0)) (<= marked count)))
+Verification:
+(assert (and (and (and (and (forall ((p Int)) (=> (not (= p NULL)) (=> p (=> (and (>= tag 0) p) (< tag count))))) (>= count 0)) (<= count n)) (>= marked 0)) (<= marked count)))
+Verification Successfully
+the total time cost:8.10s

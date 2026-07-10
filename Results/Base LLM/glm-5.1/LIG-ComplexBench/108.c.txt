@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 108.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && sum == i)
+Convert to SMT-Lib2:
+(assert (and (and (>= i 0) (<= i n)) (= sum i)))
+Verification:
+(assert (and (and (>= i 0) (<= i n)) (= sum i)))
+Verification Successfully
+the total time cost:21.80s

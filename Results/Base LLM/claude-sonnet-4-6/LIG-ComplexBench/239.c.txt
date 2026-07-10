@@ -1,0 +1,37 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 239.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(count >= 0 && count <= n && marked >= 0 && marked <= count && sum >= 0 && (p == NULL || (p >= &nodes[0] && p <= &nodes[n-1])) && (p == NULL || p->tag < count) && (
+orall int t; (t >= 0 && t < count) ==> (nodes[t].tag == t && (nodes[t].marked == true <==> mark_rule(nodes[t].data)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(count >= 0 && count <= n && marked >= 0 && marked <= count && sum >= 0 && (p == NULL || (p >= &nodes[0] && p <= &nodes[n-1])) && (p == NULL || p->tag < count) && (forall int t; (t >= 0 && t < count) ==> (nodes[t].tag == t && (nodes[t].marked == true) == (mark_rule(nodes[t].data) != 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(count >= 0 && count <= n && marked >= 0 && marked <= count && sum >= 0 && (p == NULL || (p >= &nodes[0] && p <= &nodes[n-1])) && (p == NULL || p->tag < count))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= count 0) (<= count n)) (>= marked 0)) (<= marked count)) (>= sum 0)) (or (= p NULL) (and (>= p (select nodes 0)) (<= p (select nodes (- n 1)))))) (=> (or (= p NULL) p) (< tag count))))
+Verification:
+(assert (and (and (and (and (and (and (>= count 0) (<= count n)) (>= marked 0)) (<= marked count)) (>= sum 0)) (or (= p NULL) (and (>= p (select nodes 0)) (<= p (select nodes (- n 1)))))) (=> (or (= p NULL) p) (< tag count))))
+Verification Successfully
+the total time cost:29.39s

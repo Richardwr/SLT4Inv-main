@@ -1,0 +1,36 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 165.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int r1, r2; (0 <= r1 && r1 < i && 0 <= r2 && r2 < m) ==> b[r2][r1] == a[r1][r2]))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int r1, r2; !(0 <= r1 && r1 < i && 0 <= r2 && r2 < m) || b[r2][r1] == a[r1][r2]))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int r1; (\forall int r2; (!(0 <= r1 && r1 < i && 0 <= r2 && r2 < m) || b[r2][r1] == a[r1][r2]))))
+Convert to SMT-Lib2:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((r1 Int)) (forall ((r2 Int)) (or (not (and (and (and (<= 0 r1) (< r1 i)) (<= 0 r2)) (< r2 m))) (= (select (select b r2) r1) (select (select a r1) r2)))))))
+Verification:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((r1 Int)) (forall ((r2 Int)) (or (not (and (and (and (<= 0 r1) (< r1 i)) (<= 0 r2)) (< r2 m))) (= (select (select b r2) r1) (select (select a r1) r2)))))))
+Verification Successfully
+the total time cost:207.95s

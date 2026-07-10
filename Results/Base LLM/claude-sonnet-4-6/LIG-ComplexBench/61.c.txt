@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 61.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((x1 == 0 || x2 == 0 || x3 == 0) || (x1 > 0 && x2 > 0 && x3 > 0))
+Convert to SMT-Lib2:
+(assert (or (or (or (= x1 0) (= x2 0)) (= x3 0)) (and (and (> x1 0) (> x2 0)) (> x3 0))))
+Verification:
+(assert (or (or (or (= x1 0) (= x2 0)) (= x3 0)) (and (and (> x1 0) (> x2 0)) (> x3 0))))
+Verification Successfully
+the total time cost:5.37s

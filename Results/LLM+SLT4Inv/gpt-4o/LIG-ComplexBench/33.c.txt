@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 33.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((x >= 0) && (y >= 0) && (z >= 10 * w) && (w >= 0) && (y < 10000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= x 0) (>= y 0)) (>= z (* 10 w))) (>= w 0)) (< y 10000)))
+Verification:
+(assert (and (and (and (and (>= x 0) (>= y 0)) (>= z (* 10 w))) (>= w 0)) (< y 10000)))
+Verification Successfully
+the total time cost:29.83s

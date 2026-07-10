@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 175.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (p != 0) == (i < n) && (\forall int k; (0 <= k && k < i) ==> a[k] == k))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (= (not (= p 0)) (< i n))) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select a k) k)))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (= (not (= p 0)) (< i n))) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select a k) k)))))
+Verification Successfully
+the total time cost:138.92s

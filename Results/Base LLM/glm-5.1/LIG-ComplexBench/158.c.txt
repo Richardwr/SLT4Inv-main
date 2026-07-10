@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 158.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(left + right == n - 1 && 0 <= left && right <= n - 1 && (\forall int i; 0 <= i && i < n ==> s[i] == 'a'))
+Convert to SMT-Lib2:
+(assert (and (and (and (= (+ left right) (- n 1)) (<= 0 left)) (<= right (- n 1))) (forall ((i Int)) (=> (and (<= 0 i) (< i n)) (= (select s i) a)))))
+Verification:
+(assert (and (and (and (= (+ left right) (- n 1)) (<= 0 left)) (<= right (- n 1))) (forall ((i Int)) (=> (and (<= 0 i) (< i n)) (= (select s i) a)))))
+Verification Successfully
+the total time cost:60.21s

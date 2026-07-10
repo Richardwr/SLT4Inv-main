@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 104.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && sum >= 0 && sum <= i && (p == NULL || (p >= &nodes[0] && p <= &nodes[n-1])))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= sum 0)) (<= sum i)) (or (= p NULL) (and (>= p (select nodes 0)) (<= p (select nodes (- n 1)))))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= sum 0)) (<= sum i)) (or (= p NULL) (and (>= p (select nodes 0)) (<= p (select nodes (- n 1)))))))
+Verification Successfully
+the total time cost:36.81s

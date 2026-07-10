@@ -1,0 +1,552 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 68.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(
+        (\forall int t; (0 <= t < i) ==> (a[t] == t + 1 || (t > N / 2 && a[t] == t % R))) &&
+        (0 <= i <= N) &&
+        (\forall int t; (0 <= t < i && a[t] == 0) ==> (0 <= t % R == 0)) &&
+        (j == \sum_{t=0}^{i-1} (a[t] == 0))
+    )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((\forall int t; (0 <= t && t < i) && (a[t] == t + 1 || (t > N / 2 && a[t] == t % R))) && (0 <= i && i <= N) && (\forall int t; (0 <= t && t < i && a[t] == 0) && (t % R == 0)) && (j == \sum_{t=0}^{i - 1} (a[t] == 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= i && i <= N) && (\forall int t; (0 <= t && t < i) && (a[t] == t + 1 || (t > N / 2 && a[t] == t % R))) && (\forall int t; (0 <= t && t < i) && (a[t] == 0) && (t % R == 0)) && (j == (\sum_{t=0}^{i - 1} (a[t] == 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= i && i <= N) && (\forall int t; (0 <= t && t < i) && (a[t] == t + 1 || (t > N / 2 && a[t] == t % R))) && (\forall int t; (0 <= t && t < i) && ((a[t] == 0 && t % R == 0) || (a[t] != 0))) && (j == (\sum_{t=0}^{i - 1} (a[t] == 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j == (\sum_{t=0}^{i - 1} (a[t] == 0))) && (\forall int t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (\forall int t; (0 <= t && t < i) && ((a[t] == 0 && t % R == 0) || (a[t] != 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j == (sum_{t=0}^{i - 1} (a[t] == 0))) && (forall int t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall int t; (0 <= t && t < i) && ((a[t] == 0 && t % R == 0) || (a[t] != 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j == (sum_{t=0}^{i - 1} (a[t] == 0))) && (forall t; (0 <= t && t < i) => ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) => ((a[t] == 0 && t % R == 0) || (a[t] != 0))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j == (sum_{t=0}^{i - 1} (a[t] == 0))) && (forall t; (0 <= t && t < i) => ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) => ((a[t] == 0 && t % R == 0) || (a[t] != 0))) && (R > 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && (t <= N / 2) && (a[t] == t + 1) || ((t > N / 2) && (a[t] == t % R)) && (a[t] == 0 || (t % R != 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (or (and (and (and (<= 0 t) (< t i)) (<= t (/ N 2))) (= (select a t) (+ t 1))) (and (and (> t (/ N 2)) (= (select a t) (mod t R))) (or (= (select a t) 0) (not (= (mod t R) 0))))))))
+Verification:
+(assert (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (or (and (and (and (<= 0 t) (< t i)) (<= t (/ N 2))) (= (select a t) (+ t 1))) (and (and (> t (/ N 2)) (= (select a t) (mod t R))) (or (= (select a t) 0) (not (= (mod t R) 0))))))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[R = 4,
+ a_0 = K(Int, -1),
+ N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a = K(Int, -1),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ pre-f = [else ->
+          And(Var(6) == 0,
+              Var(7) == 1,
+              Var(0) == Var(7),
+              Var(1) == Var(6),
+              Var(2) == Var(5))],
+ pre-f = [else ->
+          And(Var(4) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(3))],
+ pre-f = [else ->
+          And(Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(12),
+              Var(2) == Var(13),
+              Var(3) == Var(14),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(1),
+                   Var(9) == Store(Var(3), Var(0), Var(2)),
+                   Var(10) == Store(Var(4), Var(0), -Var(2)),
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(3)[Var(0)] + Var(4)[Var(0)]),
+                   Var(6) == Var(0) + 1,
+                   Var(6) == Var(0) + 1,
+                   Var(7) == Var(1),
+                   Var(8) == Var(2)))],
+ inv-f = [else ->
+          And(And(And(And(And(ForAll(t,
+                                     And(And(0 <= t,
+                                        t < Var(1)),
+                                        ToReal(Var(5)[t]) ==
+                                        ToReal(t*(t - 1))/
+                                        ToReal(2))),
+                              ToReal(Var(1)) ==
+                              ToReal(Var(0)*(Var(0) - 1))/
+                              ToReal(2)),
+                          ToReal(Var(2)) ==
+                          ToReal(0) -
+                          ToReal(Var(0)*(Var(0) - 1))/
+                          ToReal(2)),
+                      And(0 <= Var(0), Var(0) <= Var(3))),
+                  Var(3) > 0),
+              ForAll(t,
+                     Implies(And(0 <= t, t < Var(1)),
+                             Var(5)[t] == 0)))],
+ pre-f = [else -> And(Var(0) == Var(1))],
+ pre-f = [else ->
+          And(Var(10) == 100000,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 1,
+              Var(0) == Var(13),
+              Var(1) == Var(10),
+              Var(2) == Var(7),
+              Var(3) == Var(8),
+              Var(4) == Var(9))],
+ pre-f = [else ->
+          And(Var(8) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(5),
+              Var(2) == Var(6),
+              Var(3) == Var(8))],
+ trans-f = [else ->
+            Or(And(Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)),
+               And(Var(1) < 10000,
+                   And(Var(1) > 10*Var(3),
+                       Var(2) >= 100*Var(0)),
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 100,
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 1,
+                   Var(5) == -Var(1),
+                   Var(7) == Var(3) + 1,
+                   Var(6) == Var(2) + 10),
+               And(Var(1) < 10000,
+                   Not(And(Var(1) > 10*Var(3),
+                           Var(2) >= 100*Var(0))),
+                   Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)))],
+ pre-f = [else ->
+          And(Var(12) == 0,
+              And(Var(7) < 10000, Var(7) > -10000),
+              And(Var(9) < 10000, Var(9) > -10000),
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(15),
+              Var(1) == Var(7),
+              Var(2) == Var(12),
+              Var(3) == Var(9),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(3) < Var(0)),
+                      Not(Var(5)[Var(3)] <=
+                          Var(5)[Var(3) + 1]))))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(2) < Var(0),
+                   Var(4) ==
+                   Store(Var(1),
+                         Var(2),
+                         (Var(2) - 1)*(Var(2) + 1)),
+                   Var(5) == Var(2) + 1,
+                   Var(4) ==
+                   Store(Var(1),
+                         Var(2),
+                         Var(1)[Var(2)] - Var(2)*Var(2)),
+                   Var(5) == Var(2) + 1,
+                   Var(5) == Var(2) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(4) <= Var(5),
+              Var(0) == Var(3),
+              Var(1) == Var(4),
+              Var(2) == Var(5))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6),
+                      Var(7) == Var(7),
+                      Var(8) == Var(8))),
+              Not(And(Not(Var(4) < Var(0)/2),
+                      Not(Var(1)[Var(0) - 1] ==
+                          If(True, 1, 0)),
+                      Not(Var(8) == Var(5)))))],
+ pre-f = [else ->
+          And(Var(2) > 1,
+              Var(4) == 0,
+              Var(5) == 0,
+              Var(6) == 0,
+              Var(0) == Var(2),
+              Var(1) == Var(3))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3))),
+              Not(And(Not(Var(0) <= Var(1)),
+                      Not(Or(Var(2) == Var(1)*Var(3),
+                             Var(2) == 0)))))],
+ pre-f = [else ->
+          And(Var(6) == 0,
+              Var(0) == Var(3),
+              Var(1) == Var(6),
+              Var(2) == Var(5))],
+ pre-f = [else ->
+          And(Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(6),
+              Var(2) == Var(7),
+              Var(3) == Var(13),
+              Var(4) == Var(10))],
+ inv-f = [else ->
+          And(And(And(And(And(0 <= Var(10),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R)) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))))
+Verification:
+(assert (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R)) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))))
+Verification:
+(assert (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)))
+Verification:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0) && (forall t; (0 <= t && t < N) && a[t] == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t N)) (= (select a t) 0)))))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t N)) (= (select a t) 0)))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)))
+Verification:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (j <= i) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0) && (i == 0 && j == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (and (= i 0) (= j 0))))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (<= j i)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (and (= i 0) (= j 0))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0) && (i == 0) && (j == 0) && (a[0] == 1))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (= i 0)) (= j 0)) (= (select a 0) 1)))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (= i 0)) (= j 0)) (= (select a 0) 1)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (R > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (N > 0) && (i == 0) && (j == 0) && (a[0] >= 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (= i 0)) (= j 0)) (>= (select a 0) 0)))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (> N 0)) (= i 0)) (= j 0)) (>= (select a 0) 0)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (R > 0) && (N > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (i == 0) && (j == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (= i 0)) (= j 0)))
+Verification:
+(assert (and (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (= i 0)) (= j 0)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (R > 0) && (N > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))))
+Verification:
+(assert (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((0 <= i && i <= N) && (j >= 0) && (R > 0) && (N > 0) && (forall t; (0 <= t && t < i) && ((t <= N / 2 && a[t] == t + 1) || (t > N / 2 && a[t] == t % R))) && (forall t; (0 <= t && t < i) && ((t % R == 0 && a[t] == 0) || (t % R != 0 && a[t] != 0))) && (forall t; (0 <= t && t < i) && a[t] >= 0) && (forall t; (0 <= t && t < N) && a[t] == 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (forall ((t Int)) (and (and (<= 0 t) (< t N)) (= (select a t) 0)))))
+Verification:
+(assert (and (and (and (and (and (and (and (and (<= 0 i) (<= i N)) (>= j 0)) (> R 0)) (> N 0)) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (<= t (/ N 2)) (= (select a t) (+ t 1))) (and (> t (/ N 2)) (= (select a t) (mod t R))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (or (and (= (mod t R) 0) (= (select a t) 0)) (and (not (= (mod t R) 0)) (not (= (select a t) 0))))))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (>= (select a t) 0)))) (forall ((t Int)) (and (and (<= 0 t) (< t N)) (= (select a t) 0)))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[N = 1000000,
+ i_1 = 0,
+ R_1 = 4,
+ N_1 = 1000000,
+ i_2 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ j = 0,
+ i = 0,
+ j_1 = 0,
+ NULL = 0,
+ R = 4]
+Reach max iteration limit: 20
+the total time cost:174.18s

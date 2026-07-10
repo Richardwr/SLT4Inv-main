@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 24.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= 100000 && Y >= -128 && Y <= 128 && X >= -128 && X <= 128 && D >= 0 && D <= 16)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i 100000)) (>= Y (- 0 128))) (<= Y 128)) (>= X (- 0 128))) (<= X 128)) (>= D 0)) (<= D 16)))
+Verification:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i 100000)) (>= Y (- 0 128))) (<= Y 128)) (>= X (- 0 128))) (<= X 128)) (>= D 0)) (<= D 16)))
+Verification Successfully
+the total time cost:55.40s

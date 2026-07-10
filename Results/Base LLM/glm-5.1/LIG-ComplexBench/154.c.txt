@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 154.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(n >= 0 && n < 1000 && s[n] == '\0' && len >= 0 && len <= n && (\forall int k; (0 <= k && k < n) ==> s[k] == 'a') && (\forall int k; (0 <= k && k < len) ==> s[k] != '\0'))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= n 0) (< n 1000)) (= (select s n) 0)) (>= len 0)) (<= len n)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select s k) a)))) (forall ((k Int)) (=> (and (<= 0 k) (< k len)) (not (= (select s k) 0))))))
+Verification:
+(assert (and (and (and (and (and (and (>= n 0) (< n 1000)) (= (select s n) 0)) (>= len 0)) (<= len n)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select s k) a)))) (forall ((k Int)) (=> (and (<= 0 k) (< k len)) (not (= (select s k) 0))))))
+Verification Successfully
+the total time cost:64.01s

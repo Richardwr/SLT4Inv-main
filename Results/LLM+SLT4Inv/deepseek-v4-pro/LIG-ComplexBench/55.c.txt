@@ -1,0 +1,8 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 55.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Error: RuntimeError('Prompt is too long even after splitting for the first pass: estimated 161179 tokens, limit 124000.')
+the total time cost:0.41s

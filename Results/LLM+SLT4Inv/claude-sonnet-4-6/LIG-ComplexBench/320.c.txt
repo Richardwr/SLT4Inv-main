@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 320.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((s >= 0) && (s <= states) && (forall int t; (t >= 0 && t < s) ==> (tr.next[t][0] == t)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((s >= 0) && (s <= states))
+Convert to SMT-Lib2:
+(assert (and (>= s 0) (<= s states)))
+Verification:
+(assert (and (>= s 0) (<= s states)))
+Verification Successfully
+the total time cost:56.09s

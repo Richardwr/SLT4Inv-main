@@ -1,0 +1,58 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 372.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall i: 0 <= i < g => (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok)) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert( (0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall i: (i < 0 || i >= g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok)) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert( (0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall (int i) ((i < 0 || i >= g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok))) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert( (0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok && (forall i ( (i < 0 || i >= g) || (groups[i].sum == ni && groups[i].weight_sum == ni && groups[i].active_count == ni && groups[i].ok) ) ) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert( (0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && all_ok )
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 g) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) all_ok))
+Verification:
+(assert (and (and (and (and (<= 0 g) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) all_ok))
+Verification Successfully
+the total time cost:287.81s

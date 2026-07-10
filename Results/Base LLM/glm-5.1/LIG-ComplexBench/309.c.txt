@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 309.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (\forall int x; (0 <= x && x < g) ==> groups[x].sum == ni && groups[x].active_count == ni && groups[x].weight_sum == ni && groups[x].ok == true) && (\forall int x; (g <= x && x < ng) ==> groups[x].sum == 0 && groups[x].active_count == 0 && groups[x].weight_sum == 0 && groups[x].ok == true && (\forall int y; (0 <= y && y < ni) ==> groups[x].item[y].value == 1 && groups[x].item[y].weight == 1 && groups[x].item[y].active == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (\forall int x; !(0 <= x && x < g) || (groups[x].sum == ni && groups[x].active_count == ni && groups[x].weight_sum == ni && groups[x].ok == true)) && (\forall int x; !(g <= x && x < ng) || (groups[x].sum == 0 && groups[x].active_count == 0 && groups[x].weight_sum == 0 && groups[x].ok == true && (\forall int y; !(0 <= y && y < ni) || (groups[x].item[y].value == 1 && groups[x].item[y].weight == 1 && groups[x].item[y].active == true)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 71.1 seconds.
+the total time cost:300.08s

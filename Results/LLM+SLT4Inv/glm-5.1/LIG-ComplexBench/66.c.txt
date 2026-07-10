@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 66.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= N && N == 1000000 && R == 2 && j >= 0 && (\forall int k; (0 <= k && k < i) ==> (k > N / 2 || a[k] == k + 1) && (k <= N / 2 || a[k] == k % R)) && (i > N / 2 || j == 0) && (i <= N / 2 || 2 * j <= i - N / 2 - 1))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i N)) (= N 1000000)) (= R 2)) (>= j 0)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (and (or (> k (/ N 2)) (= (select a k) (+ k 1))) (or (<= k (/ N 2)) (= (select a k) (mod k R))))))) (or (> i (/ N 2)) (= j 0))) (or (<= i (/ N 2)) (<= (* 2 j) (- (- i (/ N 2)) 1)))))
+Verification:
+(assert (and (and (and (and (and (and (and (>= i 0) (<= i N)) (= N 1000000)) (= R 2)) (>= j 0)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (and (or (> k (/ N 2)) (= (select a k) (+ k 1))) (or (<= k (/ N 2)) (= (select a k) (mod k R))))))) (or (> i (/ N 2)) (= j 0))) (or (<= i (/ N 2)) (<= (* 2 j) (- (- i (/ N 2)) 1)))))
+Verification Successfully
+the total time cost:225.92s

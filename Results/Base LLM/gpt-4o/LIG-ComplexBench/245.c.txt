@@ -1,0 +1,226 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 245.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (∀ int t; (0 <= t && t < i) ==> (st.row_sum[t] == ∑_{k=0}^{m-1} cell_value(t, k))) && (∀ int t; (0 <= t && t < j) ==> (st.col_sum[t] == ∑_{k=0}^{n-1} cell_value(k, t))) && (st.total == ∑_{p=0}^{i-1} ∑_{q=0}^{m-1} cell_value(p, q) + ∑_{q=0}^{j-1} cell_value(i, q)) && (st.nonnegative == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (∀ int t; (0 <= t && t < i) ==> (st.row_sum[t] == ∑_{k=0}^{m-1} cell_value(t, k))) && (∀ int t; (0 <= t && t < m) ==> (st.col_sum[t] == ∑_{k=0}^{i-1} cell_value(k, t))) && (st.total == ∑_{p=0}^{i-1} ∑_{q=0}^{m-1} cell_value(p, q) + ∑_{q=0}^{j-1} cell_value(i, q)) && (∀ int p; (0 <= p && p < n) ==> (st.row_sum[p] >= 0)) && (∀ int q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && (st.nonnegative == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total == (i * (i - 1) / 2 * m + j * (j - 1) / 2)) && (forall p; (0 <= p && p < n) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total == (i * m * (i - 1) / 2 + j * (j + 1) / 2)) && (forall p; (0 <= p && p < n) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total == (i * m * (i - 1) / 2 + j * (j - 1) / 2)) && (forall p; (0 <= p && p < n) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0 && st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] >= 0 && st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total >= 0 && st.total == (i * m * (i - 1) / 2 + j * (j - 1) / 2)) && (forall p; (0 <= p && p < n) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0 && st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] >= 0 && st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total >= 0 && st.total == (i * m * (i - 1) / 2 + j * (j - 1) / 2)) && (forall p; (0 <= p && p < i) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0 && st.row_sum[t] == (t * m + m * (m - 1) / 2))) && (forall t; (0 <= t && t < m) ==> (st.col_sum[t] >= 0 && st.col_sum[t] == (i * t + i * (i - 1) / 2))) && (st.total >= 0 && st.total == (i * m * (i - 1) / 2 + j * (j - 1) / 2)) && (forall p; (0 <= p && p < i) ==> (st.row_sum[p] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && st.nonnegative == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ==> st.row_sum[t] >= 0) && (forall q; (0 <= q && q < m) ==> st.col_sum[q]))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < j) ==> (st.col_sum[q] >= 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && (forall t; (0 <= t && t < i) ==> (forall q; (0 <= q && q < m) ==> (a[t][q] == cell_value(t, q)))) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] == sum({cell_value(t, q) | 0 <= t && t < i}))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] >= 0)) && (forall t; (0 <= t && t < i) ==> (forall q; (0 <= q && q < m) ==> (a[t][q] == cell_value(t, q)))) && (forall t; (0 <= t && t < i) ==> (st.row_sum[t] == sum({cell_value(t, q) | 0 <= q && q < m}))) && (forall q; (0 <= q && q < m) ==> (st.col_sum[q] == sum({cell_value(t, q) | 0 <= t && t < i}))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) && (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) && (st.col_sum[q] >= 0)) && (forall t; (0 <= t && t < i) && (forall q; (0 <= q && q < m) && (a[t][q] == cell_value(t, q)))) && (forall t; (0 <= t && t < i) && (st.row_sum[t] == sum({cell_value(t, q) | 0 <= q && q < m}))) && (forall q; (0 <= q && q < m) && (st.col_sum[q] == sum({cell_value(t, q) | 0 <= t && t < i}))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < n) && (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) && (st.col_sum[q] >= 0)) && (forall t; (0 <= t && t < n) && (forall q; (0 <= q && q < m) && (a[t][q] == cell_value(t, q)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < n) && (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) && (st.col_sum[q] >= 0)) && (forall t; (0 <= t && t < n) && (forall q; (0 <= q && q < m) && (a[t][q] == cell_value(t, q)))) && (forall t; (0 <= t && t < i) && (st.row_sum[t] == sum(r; (0 <= r && r < m) && cell_value(t, r)))) && (forall q; (0 <= q && q < j) && (st.col_sum[q] == sum(c; (0 <= c && c < n) && cell_value(c, q)))) && (st.total == sum(p, q; (0 <= p && p < i) && (0 <= q && q < m) && cell_value(p, q))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < n) && (st.row_sum[t] >= 0)) && (forall q; (0 <= q && q < m) && (st.col_sum[q] >= 0)) && (forall t, q; (0 <= t && t < n) && (0 <= q && q < m) && (a[t][q] == cell_value(t, q))) && (forall t; (0 <= t && t < i) && (st.row_sum[t] == sum(r; (0 <= r && r < m) && cell_value(t, r)))) && (forall q; (0 <= q && q < m) && (st.col_sum[q] == sum(c; (0 <= c && c < n) && cell_value(c, q)))) && (st.total == sum(p, q; (0 <= p && p < i) && (0 <= q && q < m) && cell_value(p, q))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) && (st.row_sum[t] == sum(r; (0 <= r && r < m) && cell_value(t, r)))) && (forall q; (0 <= q && q < m) && (st.col_sum[q] == sum(c; (0 <= c && c < i) && cell_value(c, q)))) && (st.total == sum(p, q; (0 <= p && p < i) && (0 <= q && q < m) && cell_value(p, q))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) && (st.row_sum[t] == sum(r; (0 <= r && r < m) ? cell_value(t, r) : 0))) && (forall q; (0 <= q && q < m) && (st.col_sum[q] == sum(c; (0 <= c && c < i) ? cell_value(c, q) : 0))) && (st.total == sum(p, q; (0 <= p && p < i) && (0 <= q && q < m) ? cell_value(p, q) : 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((0 <= i && i <= n) && (0 <= j && j <= m) && (st.total >= 0) && (st.nonnegative == true) && (forall t; (0 <= t && t < i) ? (st.row_sum[t] == sum(r; (0 <= r && r < m) ? cell_value(t, r) : 0)) : true) && (forall q; (0 <= q && q < m) ? (st.col_sum[q] == sum(c; (0 <= c && c < i) ? cell_value(c, q) : 0)) : true) && (st.total == sum(p, q; (0 <= p && p < i) && (0 <= q && q < m) ? cell_value(p, q) : 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:207.40s

@@ -1,0 +1,32 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 300.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && k >= 0 && k <= ni && groups[g].sum == k && groups[g].weight_sum == k && groups[g].active_count == k && groups[g].ok == true && (
+orall int i; (0 <= i && i < g) ==> groups[i].sum == ni && groups[i].active_count == ni && groups[i].ok == true && groups[i].weight_sum == ni) && (
+orall int j; (0 <= j && j < k) ==> groups[g].item[j].value == 1 && groups[g].item[j].weight == 1 && groups[g].item[j].active == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g < ng ==> groups[g].sum == 0 && groups[g].weight_sum == 0 && groups[g].active_count == 0 && groups[g].ok == true && (\forall int j; !(0 <= j && j < ni) || (groups[g].item[j].value == 1 && groups[g].item[j].weight == 1 && groups[g].item[j].active == true))) && (\forall int i; !(0 <= i && i < g) || (groups[i].sum == ni && groups[i].active_count == ni && groups[i].ok == true && groups[i].weight_sum == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 21.1 seconds.
+the total time cost:300.03s

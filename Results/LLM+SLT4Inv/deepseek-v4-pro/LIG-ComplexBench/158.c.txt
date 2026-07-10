@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 158.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(((left + right) == (n - 1)) && (left >= 0) && (left <= (right + 1)))
+Convert to SMT-Lib2:
+(assert (and (and (= (+ left right) (- n 1)) (>= left 0)) (<= left (+ right 1))))
+Verification:
+(assert (and (and (= (+ left right) (- n 1)) (>= left 0)) (<= left (+ right 1))))
+Verification Successfully
+the total time cost:88.29s

@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 96.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && n >= 0 && m >= 0 && (\forall int r, c; (0 <= r && r < i && 0 <= c && c < m) ==> a[r][c] == r + c))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && n >= 0 && m >= 0 && (\forall int r; (\forall int c; r < 0 || r >= i || c < 0 || c >= m || a[r][c] == r + c)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (>= n 0)) (>= m 0)) (forall ((r Int)) (forall ((c Int)) (or (or (or (or (< r 0) (>= r i)) (< c 0)) (>= c m)) (= (select (select a r) c) (+ r c)))))))
+Verification:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (>= n 0)) (>= m 0)) (forall ((r Int)) (forall ((c Int)) (or (or (or (or (< r 0) (>= r i)) (< c 0)) (>= c m)) (= (select (select a r) c) (+ r c)))))))
+Verification Successfully
+the total time cost:268.36s

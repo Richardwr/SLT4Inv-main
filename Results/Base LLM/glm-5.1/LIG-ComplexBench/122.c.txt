@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 122.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int i1, j1; (0 <= i1 && i1 < i && 0 <= j1 && j1 < n) ==> (i1 == j1 ==> a[i1][j1] == 1) && (i1 != j1 ==> a[i1][j1] == 0)) && (i < n ==> (0 <= j && j <= n && (\forall int j1; (0 <= j1 && j1 < j) ==> (i == j1 ==> a[i][j1] == 1) && (i != j1 ==> a[i][j1] == 0)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && (\forall int i1; (\forall int j1; i1 < 0 || i1 >= i || j1 < 0 || j1 >= n || ((i1 != j1 || a[i1][j1] == 1) && (i1 == j1 || a[i1][j1] == 0)))) && (i >= n || (0 <= j && j <= n && (\forall int j1; j1 < 0 || j1 >= j || ((i != j1 || a[i][j1] == 1) && (i == j1 || a[i][j1] == 0))))))
+Convert to SMT-Lib2:
+(assert (and (and (and (<= 0 i) (<= i n)) (forall ((i1 Int)) (forall ((j1 Int)) (or (or (or (or (< i1 0) (>= i1 i)) (< j1 0)) (>= j1 n)) (and (or (not (= i1 j1)) (= (select (select a i1) j1) 1)) (or (= i1 j1) (= (select (select a i1) j1) 0))))))) (or (>= i n) (and (and (<= 0 j) (<= j n)) (forall ((j1 Int)) (or (or (< j1 0) (>= j1 j)) (and (or (not (= i j1)) (= (select (select a i) j1) 1)) (or (= i j1) (= (select (select a i) j1) 0)))))))))
+Verification:
+(assert (and (and (and (<= 0 i) (<= i n)) (forall ((i1 Int)) (forall ((j1 Int)) (or (or (or (or (< i1 0) (>= i1 i)) (< j1 0)) (>= j1 n)) (and (or (not (= i1 j1)) (= (select (select a i1) j1) 1)) (or (= i1 j1) (= (select (select a i1) j1) 0))))))) (or (>= i n) (and (and (<= 0 j) (<= j n)) (forall ((j1 Int)) (or (or (< j1 0) (>= j1 j)) (and (or (not (= i j1)) (= (select (select a i) j1) 1)) (or (= i j1) (= (select (select a i) j1) 0)))))))))
+Verification Successfully
+the total time cost:297.84s

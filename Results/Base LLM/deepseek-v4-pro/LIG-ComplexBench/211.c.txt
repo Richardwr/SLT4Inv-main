@@ -1,0 +1,36 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 211.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(count >= 0 && marked >= 0 && marked <= count && (p == NULL ? count == n : (count < n && p == &nodes[count])) && (\forall int i; (0 <= i && i < count) ==> (nodes[i].tag == i)) && (\forall int i; (0 <= i && i < count) ==> (nodes[i].marked == (i % 2 == 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(count >= 0 && marked >= 0 && marked <= count && (p != NULL || count == n) && (p == NULL || (count < n && p == &nodes[count])) && (forall int i; (!(0 <= i && i < count) || nodes[i].tag == i)) && (forall int i; (!(0 <= i && i < count) || nodes[i].marked == (i % 2 == 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(count >= 0 && marked >= 0 && marked <= count && (p != NULL || count == n) && (p == NULL || (count < n && p == &nodes[count])) && ok == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= count 0) (>= marked 0)) (<= marked count)) (or (not (= p NULL)) (= count n))) (or (= p NULL) (and (< count n) (= p (select nodes count))))) (= ok true)))
+Verification:
+(assert (and (and (and (and (and (>= count 0) (>= marked 0)) (<= marked count)) (or (not (= p NULL)) (= count n))) (or (= p NULL) (and (< count n) (= p (select nodes count))))) (= ok true)))
+Verification Successfully
+the total time cost:295.83s

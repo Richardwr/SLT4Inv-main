@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 138.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(idx >= 0 && idx <= n && n > 0 && n <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= idx 0) (<= idx n)) (> n 0)) (<= n MAX_SIZE)))
+Verification:
+(assert (and (and (and (>= idx 0) (<= idx n)) (> n 0)) (<= n MAX_SIZE)))
+Verification Successfully
+the total time cost:6.08s

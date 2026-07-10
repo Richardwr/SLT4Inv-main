@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 144.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0) && (i <= n) && (zero_count >= 0) && (zero_count <= i) && (\forall int t; (0 <= t && t < i) ==> (a[t] == 0 || a[t] == 1 || a[t] == 2)) && (\forall int t; (0 <= t && t < i && a[t] == 0) ==> (zero_count == zero_count_before_t + 1)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= zero_count 0)) (<= zero_count i)) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (or (or (= (select a t) 0) (= (select a t) 1)) (= (select a t) 2))))) (forall ((t Int)) (=> (and (and (<= 0 t) (< t i)) (= (select a t) 0)) (= zero_count (+ zero_count_before_t 1))))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= zero_count 0)) (<= zero_count i)) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (or (or (= (select a t) 0) (= (select a t) 1)) (= (select a t) 2))))) (forall ((t Int)) (=> (and (and (<= 0 t) (< t i)) (= (select a t) 0)) (= zero_count (+ zero_count_before_t 1))))))
+Verification Successfully
+the total time cost:5.56s

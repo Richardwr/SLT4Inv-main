@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 131.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(len >= 0 && (p == 0 || len < n) && (p != 0 || len == n))
+Convert to SMT-Lib2:
+(assert (and (and (>= len 0) (or (= p 0) (< len n))) (or (not (= p 0)) (= len n))))
+Verification:
+(assert (and (and (>= len 0) (or (= p 0) (< len n))) (or (not (= p 0)) (= len n))))
+Verification Successfully
+the total time cost:178.88s

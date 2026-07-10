@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 355.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 1 && i <= n && count >= 0 && count <= n && ok == true && max_depth >= 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 1) (<= i n)) (>= count 0)) (<= count n)) (= ok true)) (>= max_depth 0)))
+Verification:
+(assert (and (and (and (and (and (>= i 1) (<= i n)) (>= count 0)) (<= count n)) (= ok true)) (>= max_depth 0)))
+Verification Successfully
+the total time cost:199.40s

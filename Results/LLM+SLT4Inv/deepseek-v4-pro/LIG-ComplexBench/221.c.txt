@@ -1,0 +1,36 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 221.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && gs.edges == (\sum_{k=0}^{i-1} \sum_{l=0}^{n-1} (adj[k][l] != 0)) && (gs.symmetric == true -> (\forall k: 0 <= k < i => \forall l: 0 <= l < n => adj[k][l] == adj[l][k])))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && gs.edges == i * (n - 1) && gs.symmetric == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && gs_edges == i * (n - 1) && gs_symmetric == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (= gs_edges (* i (- n 1)))) (= gs_symmetric true)))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (= gs_edges (* i (- n 1)))) (= gs_symmetric true)))
+Verification Successfully
+the total time cost:274.77s

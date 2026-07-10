@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 155.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && count == i && (\forall int j; (0 <= j && j < n) ==> s[j] == 97) && s[n] == 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= count i)) (forall ((j Int)) (=> (and (<= 0 j) (< j n)) (= (select s j) 97)))) (= (select s n) 0)))
+Verification:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= count i)) (forall ((j Int)) (=> (and (<= 0 j) (< j n)) (= (select s j) 97)))) (= (select s n) 0)))
+Verification Successfully
+the total time cost:55.17s

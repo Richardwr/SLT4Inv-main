@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 185.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(n > 0 && n <= MAX_SIZE && i >= 1 && i <= n && max == heap[0] && (\forall int j; 0 <= j && j < i ==> max >= heap[j]) && (\forall int k; 0 <= k && k < n ==> heap[k] == n - k))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (> n 0) (<= n MAX_SIZE)) (>= i 1)) (<= i n)) (= max (select heap 0))) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (>= max (select heap j))))) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select heap k) (- n k))))))
+Verification:
+(assert (and (and (and (and (and (and (> n 0) (<= n MAX_SIZE)) (>= i 1)) (<= i n)) (= max (select heap 0))) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (>= max (select heap j))))) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select heap k) (- n k))))))
+Verification Successfully
+the total time cost:137.94s

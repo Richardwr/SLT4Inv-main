@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 380.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i <= n && (forall k: (0 <= k < i) => g.head[k] == -1) && (forall k: (0 <= k < i) => visited[k] == false)) && assert(0 <= i <= n && g.edge_count == i && (forall k: (0 <= k < i) => g.edge[k].to == k + 1) && (forall k: (0 <= k < i) => g.edge[k].next == -1) && (forall k: (0 <= k < i) => g.head[k] == k) && (forall k: (i <= k < n) => g.head[k] == -1) && (forall k: (0 <= k < n) => visited[k] == false)) && assert(0 <= w.front <= w.rear <= n && w.visited_count == w.front && g.edge_count == (n > 0 ? n - 1 : 0) && (forall k: (0 <= k < w.rear) => w.q[k] == k) && (forall k: (0 <= k < w.rear) => visited[k] == true) && (forall k: (w.rear <= k < n) => visited[k] == false)) && assert(0 <= w.front <= w.rear <= n && w.visited_count == w.front && g.edge_count == (n > 0 ? n - 1 : 0) && (forall k: (0 <= k < w.rear) => w.q[k] == k) && (forall k: (0 <= k < w.rear) => visited[k] == true) && (forall k: (w.rear <= k < n) => visited[k] == false))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 135.2 seconds.
+the total time cost:300.05s

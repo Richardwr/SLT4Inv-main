@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 317.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (forall k. 0 <= k && k < i => g.head[k] == -1) && (forall k. 0 <= k && k < i => visited[k] == false) ; i >= 0 && i <= n && g.edge_count == i && (forall k. 0 <= k && k < i => g.head[k] == k) && (forall k. 0 <= k && k < i => g.edge[k].to == k + 1) && (forall k. 0 <= k && k < i => g.edge[k].next == -1) && (forall k. i <= k && k < n => g.head[k] == -1) && (forall k. 0 <= k && k < n => visited[k] == false) ; w.visited_count == w.front && w.rear >= w.front && w.rear <= w.front + 2 && w.rear <= n && (forall k. 0 <= k && k < w.rear => w.q[k] == k) && (forall k. 0 <= k && k < w.rear => visited[k] == true) && (forall k. w.rear <= k && k < n => visited[k] == false) && g.edge_count == (n > 0 ? n - 1 : 0) && (forall k. 0 <= k && k < g.edge_count => g.head[k] == k) && (forall k. 0 <= k && k < g.edge_count => g.edge[k].to == k + 1) && (forall k. 0 <= k && k < g.edge_count => g.edge[k].next == -1) && (forall k. g.edge_count <= k && k < n => g.head[k] == -1) ; w.visited_count == w.front && w.rear >= w.front && w.rear <= w.front + 2 && w.rear <= n && (forall k. 0 <= k && k < w.rear => w.q[k] == k) && (forall k. 0 <= k && k < w.rear => visited[k] == true) && (forall k. w.rear <= k && k < n => visited[k] == false) && g.edge_count == (n > 0 ? n - 1 : 0) && e >= -1 && e < g.edge_count && (forall k. 0 <= k && k < g.edge_count => g.head[k] == k) && (forall k. 0 <= k && k < g.edge_count => g.edge[k].to == k + 1) && (forall k. 0 <= k && k < g.edge_count => g.edge[k].next == -1) && (forall k. g.edge_count <= k && k < n => g.head[k] == -1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 102.8 seconds.
+the total time cost:300.08s

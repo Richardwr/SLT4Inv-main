@@ -1,0 +1,139 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 203.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (j >= 0 && j <= n) && (
+orall int t; (t >= 0 && t < i) ==> sys.result[t] == n) && (
+orall int t; (t >= 0 && t < i) ==> sys.vector[t] == 1) && (
+orall int t1; (t1 >= 0 && t1 < i) ==> (
+orall int t2; (t2 >= 0 && t2 < n) ==> sys.matrix[t1][t2] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t >= 0 && t < i) ==> sys.result[t] == n) && (forall int t; (t >= 0 && t < n) ==> sys.vector[t] == 1) && (forall int t1; (t1 >= 0 && t1 < n) ==> (forall int t2; (t2 >= 0 && t2 < n) ==> sys.matrix[t1][t2] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; !(t >= 0 && t < i) || sys.result[t] == n) && (forall int t; !(t >= 0 && t < n) || sys.vector[t] == 1) && (forall int t1; !(t1 >= 0 && t1 < n) || (forall int t2; !(t2 >= 0 && t2 < n) || sys.matrix[t1][t2] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t < 0 || t >= i || sys.result[t] == n)) && (forall int t; (t < 0 || t >= n || sys.vector[t] == 1)) && (forall int t1; (t1 < 0 || t1 >= n || (forall int t2; (t2 < 0 || t2 >= n || sys.matrix[t1][t2] == 1)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t >= i || t < 0 || sys.result[t] == n)) && (forall int t; (t >= n || t < 0 || sys.vector[t] == 1)) && (forall int t1; (t1 >= n || t1 < 0 || (forall int t2; (t2 >= n || t2 < 0 || sys.matrix[t1][t2] == 1)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t < 0 || t >= i || sys.result[t] == n)) && (forall int t; (t < 0 || t >= n || sys.vector[t] == 1)) && (forall int t1; (t1 < 0 || t1 >= n || (forall int t2; (t2 < 0 || t2 >= n || sys.matrix[t1][t2] == 1)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t < 0 || t >= i || sys.result[t] == n)) && (forall int t; (t < 0 || t >= n || sys.vector[t] == 1)) && (forall int t1; forall int t2; ((t1 < 0 || t1 >= n || t2 < 0 || t2 >= n) || sys.matrix[t1][t2] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (forall int t; (t < 0 || t >= i || sys.result[t] == n)) && (forall int t; (t < 0 || t >= n || sys.vector[t] == 1)) && (forall int t1, t2; ((t1 < 0 || t1 >= n || t2 < 0 || t2 >= n) || sys.matrix[t1][t2] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(i >= 0 && i <= n && (i == 0 || sys.result[0] == n) && (i <= 1 || sys.result[1] == n) && (i <= 2 || sys.result[2] == n))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(i >= 0 && i <= n && (i == 0 || sys.result[i - 1] == n))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(i >= 0 && i <= n && (i == 0 || (i > 0 && sys.result[0] == n && (i == 1 || sys.result[i - 1] == n))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert(i >= 0 && i <= n)
+Convert to SMT-Lib2:
+(assert (and (>= i 0) (<= i n)))
+Verification:
+(assert (and (>= i 0) (<= i n)))
+Verification Successfully
+the total time cost:158.49s

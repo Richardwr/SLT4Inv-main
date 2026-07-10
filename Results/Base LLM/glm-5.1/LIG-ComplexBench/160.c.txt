@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 160.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(1 <= i && i <= n && (\forall int j; 0 <= j && j < i ==> max >= a[j]))
+Convert to SMT-Lib2:
+(assert (and (and (<= 1 i) (<= i n)) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (>= max (select a j))))))
+Verification:
+(assert (and (and (<= 1 i) (<= i n)) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (>= max (select a j))))))
+Verification Successfully
+the total time cost:52.05s

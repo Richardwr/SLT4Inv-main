@@ -1,0 +1,26 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 100.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((top >= 0) && (top <= n) && (n >= 0) && (n <= MAX_SIZE) && (
+orall int t; (0 <= t && t < top) ==> (stack[t] >= 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((top >= 0) && (top <= n) && (n >= 0) && (n <= MAX_SIZE) && (top == 0 || ((0 <= top - 1) && (stack[top - 1] >= 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= top 0) (<= top n)) (>= n 0)) (<= n MAX_SIZE)) (or (= top 0) (and (<= 0 (- top 1)) (>= (select stack (- top 1)) 0)))))
+Verification:
+(assert (and (and (and (and (>= top 0) (<= top n)) (>= n 0)) (<= n MAX_SIZE)) (or (= top 0) (and (<= 0 (- top 1)) (>= (select stack (- top 1)) 0)))))
+Verification Successfully
+the total time cost:29.28s

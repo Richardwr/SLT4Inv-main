@@ -1,0 +1,25 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 292.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( ((p != NULL) ==> (p == &nodes[count] && count < n)) && ((p == NULL) ==> (count == n)) && (max_depth >= 0) && (ok == (\forall int i; (0 <= i && i < count) ==> (nodes[i].id == 0 || nodes[i].parent < nodes[i].id))) && (\forall int i; (0 <= i && i < n-1) ==> (nodes[i].next == &nodes[i+1])) && (nodes[n-1].next == NULL) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((p == NULL || (p == &nodes[count] && count < n)) && (p != NULL || count == n) && (max_depth >= 0) && (ok == true))
+Convert to SMT-Lib2:
+(assert (and (and (and (or (= p NULL) (and (= p (select nodes count)) (< count n))) (or (not (= p NULL)) (= count n))) (>= max_depth 0)) (= ok true)))
+Verification:
+(assert (and (and (and (or (= p NULL) (and (= p (select nodes count)) (< count n))) (or (not (= p NULL)) (= count n))) (>= max_depth 0)) (= ok true)))
+Verification Successfully
+the total time cost:252.12s

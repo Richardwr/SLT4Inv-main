@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 49.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= -1 && i <= MAX - 1 && j == MAX - 1 - i && (\forall int k; (0 <= k && k < j) ==> str2[k] == str1[MAX - 1 - k]))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i (- 0 1)) (<= i (- MAX 1))) (= j (- (- MAX 1) i))) (forall ((k Int)) (=> (and (<= 0 k) (< k j)) (= (select str2 k) (select str1 (- (- MAX 1) k)))))))
+Verification:
+(assert (and (and (and (>= i (- 0 1)) (<= i (- MAX 1))) (= j (- (- MAX 1) i))) (forall ((k Int)) (=> (and (<= 0 k) (< k j)) (= (select str2 k) (select str1 (- (- MAX 1) k)))))))
+Verification Successfully
+the total time cost:54.94s

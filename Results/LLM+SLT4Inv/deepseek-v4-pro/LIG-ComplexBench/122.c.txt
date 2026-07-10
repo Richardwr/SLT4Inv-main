@@ -1,0 +1,25 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 122.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (\forall int p; (0 <= p && p < i) ==> (\forall int q; (0 <= q && q < n) ==> (a[p][q] == ((p == q) ? 1 : 0)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && (\forall int p; !(0 <= p && p < i) || a[p][p] == 1))
+Convert to SMT-Lib2:
+(assert (and (and (>= i 0) (<= i n)) (forall ((p Int)) (or (not (and (<= 0 p) (< p i))) (= (select (select a p) p) 1)))))
+Verification:
+(assert (and (and (>= i 0) (<= i n)) (forall ((p Int)) (or (not (and (<= 0 p) (< p i))) (= (select (select a p) p) 1)))))
+Verification Successfully
+the total time cost:142.22s

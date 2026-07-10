@@ -1,0 +1,36 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 136.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(total >= 0 && nodes_at_level >= 1 && height >= 0 && (total < n || total >= n) && nodes_at_level == (1 << height) && total == nodes_at_level - 1)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(total >= 0 && nodes_at_level >= 1 && height >= 0 && nodes_at_level == (1 << height) && total == nodes_at_level - 1 && total <= MAX_SIZE * 2)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(total >= 0 && nodes_at_level >= 1 && height >= 0 && nodes_at_level == 2 * nodes_at_level / 2 && total == nodes_at_level - 1 && total <= MAX_SIZE * 2)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= total 0) (>= nodes_at_level 1)) (>= height 0)) (= nodes_at_level (/ (* 2 nodes_at_level) 2))) (= total (- nodes_at_level 1))) (<= total (* MAX_SIZE 2))))
+Verification:
+(assert (and (and (and (and (and (>= total 0) (>= nodes_at_level 1)) (>= height 0)) (= nodes_at_level (/ (* 2 nodes_at_level) 2))) (= total (- nodes_at_level 1))) (<= total (* MAX_SIZE 2))))
+Verification Successfully
+the total time cost:35.18s

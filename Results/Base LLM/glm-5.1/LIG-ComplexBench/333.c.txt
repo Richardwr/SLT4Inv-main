@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 333.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(k >= 1 && k < LOG && len == (1 << k) && i >= 0 && (\forall int t; 0 <= t && t < n ==> sp.st[0][t] == t) && (\forall int t; 0 <= t && t < i ==> sp.st[k][t] >= sp.st[k-1][t] && sp.st[k][t] >= sp.st[k-1][t + (len >> 1)] && (sp.st[k][t] == sp.st[k-1][t] || sp.st[k][t] == sp.st[k-1][t + (len >> 1)])) && sp.built >= 0)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(k >= 1 && k <= LOG && sp.built >= 0 && (\forall int t; 0 <= t && t < n ==> sp.st[0][t] == t))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 24.2 seconds.
+the total time cost:300.10s

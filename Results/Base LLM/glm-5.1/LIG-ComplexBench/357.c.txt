@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 357.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok == true && pool.free_count >= 0 && (alloc_count < n ==> pool.free_head == alloc_count) && (alloc_count >= n ==> pool.free_head == -1) && (\forall int t; (0 <= t && t < alloc_count) ==> pool.block[t].used == true) && (\forall int t; (alloc_count <= t && t < n) ==> pool.block[t].used == false) && (\forall int t; (0 <= t && t < n - 1) ==> pool.block[t].next == t + 1) && (\forall int t; (t == n - 1 && n > 0) ==> pool.block[t].next == -1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok == true && pool.free_count >= 0 && (alloc_count >= n || pool.free_head == alloc_count) && (alloc_count < n || pool.free_head == -1) && (\forall int t; t < 0 || t >= alloc_count || pool.block[t].used == true) && (\forall int t; t < alloc_count || t >= n || pool.block[t].used == false) && (\forall int t; t < 0 || t >= n - 1 || pool.block[t].next == t + 1) && (\forall int t; t != n - 1 || n <= 0 || pool.block[t].next == -1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 38.3 seconds.
+the total time cost:300.02s

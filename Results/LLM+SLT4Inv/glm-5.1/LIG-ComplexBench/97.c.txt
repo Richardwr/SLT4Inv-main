@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 97.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (n >= 0 && n <= 100 && m >= 0 && m <= 100 && i >= 0 && i <= n && sum == i * m && (\forall int k1, k2; (0 <= k1 && k1 < n && 0 <= k2 && k2 < m) ==> a[k1][k2] == 1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert (n >= 0 && n <= 100 && m >= 0 && m <= 100 && i >= 0 && i <= n && sum == i * m && (\forall int k1; (\forall int k2; !(0 <= k1 && k1 < n && 0 <= k2 && k2 < m) || a[k1][k2] == 1)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (>= n 0) (<= n 100)) (>= m 0)) (<= m 100)) (>= i 0)) (<= i n)) (= sum (* i m))) (forall ((k1 Int)) (forall ((k2 Int)) (or (not (and (and (and (<= 0 k1) (< k1 n)) (<= 0 k2)) (< k2 m))) (= (select (select a k1) k2) 1))))))
+Verification:
+(assert (and (and (and (and (and (and (and (>= n 0) (<= n 100)) (>= m 0)) (<= m 100)) (>= i 0)) (<= i n)) (= sum (* i m))) (forall ((k1 Int)) (forall ((k2 Int)) (or (not (and (and (and (<= 0 k1) (< k1 n)) (<= 0 k2)) (< k2 m))) (= (select (select a k1) k2) 1))))))
+Verification Successfully
+the total time cost:248.51s

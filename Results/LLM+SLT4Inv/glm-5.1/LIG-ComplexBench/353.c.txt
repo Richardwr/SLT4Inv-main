@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 353.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n) && assert(i >= 0 && g.edge_count == i) && assert(w.visited_count >= 0 && w.front >= 0 && w.front <= w.rear && w.visited_count + w.rear - w.front <= n) && assert(w.visited_count >= 0 && w.front >= 0 && w.front <= w.rear && w.visited_count + w.rear - w.front <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 188.9 seconds.
+the total time cost:300.09s

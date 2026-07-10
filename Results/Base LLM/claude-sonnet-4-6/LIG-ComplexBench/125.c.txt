@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 125.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && top >= 0 && top == i && valid == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= top 0)) (= top i)) (= valid true)))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= top 0)) (= top i)) (= valid true)))
+Verification Successfully
+the total time cost:7.12s

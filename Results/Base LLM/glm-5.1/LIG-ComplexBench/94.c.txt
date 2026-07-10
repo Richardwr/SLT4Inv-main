@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 94.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (\forall int j; (0 <= j && j < i) ==> a[j] == j * factor) && (\forall int j; (i <= j && j < n) ==> a[j] == j))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (= (select a j) (* j factor))))) (forall ((j Int)) (=> (and (<= i j) (< j n)) (= (select a j) j)))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (= (select a j) (* j factor))))) (forall ((j Int)) (=> (and (<= i j) (< j n)) (= (select a j) j)))))
+Verification Successfully
+the total time cost:68.24s

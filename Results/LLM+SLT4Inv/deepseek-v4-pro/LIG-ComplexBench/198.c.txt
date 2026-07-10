@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 198.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i <= n && index_ok && dot == i)
+Convert to SMT-Lib2:
+(assert (and (and (<= i n) index_ok) (= dot i)))
+Verification:
+(assert (and (and (<= i n) index_ok) (= dot i)))
+Verification Successfully
+the total time cost:44.28s

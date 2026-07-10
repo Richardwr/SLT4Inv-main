@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 51.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (j >= 0 && j <= N_COL && (\forall int i; 0 <= i < j ==> (\forall int r; 0 <= r < N_LIN ==> matriz[i][r] <= maior)))
+Convert to SMT-Lib2:
+(assert (and (and (>= j 0) (<= j N_COL)) (forall ((i Int)) (=> (< (<= 0 i) j) (forall ((r Int)) (=> (< (<= 0 r) N_LIN) (<= (select (select matriz i) r) maior)))))))
+Verification:
+(assert (and (and (>= j 0) (<= j N_COL)) (forall ((i Int)) (=> (< (<= 0 i) j) (forall ((r Int)) (=> (< (<= 0 r) N_LIN) (<= (select (select matriz i) r) maior)))))))
+Verification Successfully
+the total time cost:58.22s

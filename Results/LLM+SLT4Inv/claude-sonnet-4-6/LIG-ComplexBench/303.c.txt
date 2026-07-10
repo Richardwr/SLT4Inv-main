@@ -1,0 +1,48 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 303.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (
+orall int k; (0 <= k && k < i) ==> (pool.block[k].id == k && pool.block[k].used == 0 && (k + 1 < n ==> pool.block[k].next == k + 1) && (k + 1 >= n ==> pool.block[k].next == -1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && scan_count >= 0 && scan_count <= i && scan_count == i && pool.used_count == n && pool.free_count == 0 && alloc_count == n && pool.free_head == -1 && (i < n || scan_count == n))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && scan_count >= 0 && scan_count <= n && scan_count == i && pool.used_count == n && pool.free_count == 0 && alloc_count == n && pool.free_head == -1 && pool.ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(i >= 0 && i <= n && scan_count >= 0 && scan_count <= i && scan_count == i)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= scan_count 0)) (<= scan_count i)) (= scan_count i)))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (>= scan_count 0)) (<= scan_count i)) (= scan_count i)))
+Verification Successfully
+the total time cost:80.66s

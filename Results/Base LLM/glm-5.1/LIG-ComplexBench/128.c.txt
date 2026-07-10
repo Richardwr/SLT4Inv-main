@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 128.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(size >= 0 && front >= 0 && front + size == n && rear == n && empty == 0 && i == n && n >= 0 && n < MAX_SIZE && (\forall int j; (0 <= j && j < n) ==> queue[j] == j))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (and (>= size 0) (>= front 0)) (= (+ front size) n)) (= rear n)) (= empty 0)) (= i n)) (>= n 0)) (< n MAX_SIZE)) (forall ((j Int)) (=> (and (<= 0 j) (< j n)) (= (select queue j) j)))))
+Verification:
+(assert (and (and (and (and (and (and (and (and (>= size 0) (>= front 0)) (= (+ front size) n)) (= rear n)) (= empty 0)) (= i n)) (>= n 0)) (< n MAX_SIZE)) (forall ((j Int)) (=> (and (<= 0 j) (< j n)) (= (select queue j) j)))))
+Verification Successfully
+the total time cost:66.95s

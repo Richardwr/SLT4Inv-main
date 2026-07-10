@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 103.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= count && count <= n && (p != NULL || count == n) && (p == NULL || p == &nodes[count]))
+Convert to SMT-Lib2:
+(assert (and (and (and (<= 0 count) (<= count n)) (or (not (= p NULL)) (= count n))) (or (= p NULL) (= p (select nodes count)))))
+Verification:
+(assert (and (and (and (<= 0 count) (<= count n)) (or (not (= p NULL)) (= count n))) (or (= p NULL) (= p (select nodes count)))))
+Verification Successfully
+the total time cost:108.52s
