@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 58.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((sn == (i - 1) * a && i > 0 && i <= n + 1) || (sn == 0 && i == 1))
+Convert to SMT-Lib2:
+(assert (or (and (and (= sn (* (- i 1) a)) (> i 0)) (<= i (+ n 1))) (and (= sn 0) (= i 1))))
+Verification:
+(assert (or (and (and (= sn (* (- i 1) a)) (> i 0)) (<= i (+ n 1))) (and (= sn 0) (= i 1))))
+Verification Successfully
+the total time cost:6.41s

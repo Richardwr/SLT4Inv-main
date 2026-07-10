@@ -1,0 +1,30 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 384.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (i >= 0 && i <= n && (forall int k; k >= 0 && k < i ==> (pool.block[k].id == k && pool.block[k].used == 0 && pool.block[k].next == ((k + 1 < n) ? (k + 1) : -1)))) && (pool.free_count == n - alloc_count && pool.used_count == alloc_count && (pool.free_head == -1) == (pool.free_count == 0) && alloc_count >= 0 && alloc_count <= n && pool.ok == 1) && (pool.used_count == n && pool.free_count == 0 && pool.ok == 1 && i <= n && scan_count == i) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(alloc_count == pool.used_count && alloc_count + pool.free_count == n && (pool.free_head == -1) == (pool.free_count == 0) && pool.ok == true && alloc_count >= 0 && alloc_count <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 47.9 seconds.
+the total time cost:300.06s

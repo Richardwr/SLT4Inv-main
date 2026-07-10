@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 79.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(count + top >= 0 && top >= -1)
+Convert to SMT-Lib2:
+(assert (and (>= (+ count top) 0) (>= top (- 0 1))))
+Verification:
+(assert (and (>= (+ count top) 0) (>= top (- 0 1))))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[count = 1, top = -1, NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 132.9 seconds.
+the total time cost:300.08s

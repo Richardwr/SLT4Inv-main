@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 247.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (0 <= front && front <= rear && rear <= n && front == count && depth_sum >= 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 front) (<= front rear)) (<= rear n)) (= front count)) (>= depth_sum 0)))
+Verification:
+(assert (and (and (and (and (<= 0 front) (<= front rear)) (<= rear n)) (= front count)) (>= depth_sum 0)))
+Verification Successfully
+the total time cost:95.19s

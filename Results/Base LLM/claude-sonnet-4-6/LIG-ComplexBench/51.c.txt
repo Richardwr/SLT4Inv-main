@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 51.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(j >= 0 && j <= N_COL && (j < N_COL ==> k >= 0 && k <= N_LIN) && (k < N_LIN ==> (\forall int t; (t >= 0 && t < j) ==> (\forall int s; (s >= 0 && s < N_LIN) ==> matriz[t][s] <= maior))) && (j < N_COL && k > 0 ==> (\forall int s; (s >= 0 && s < k) ==> matriz[j][s] <= maior)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= j 0) (<= j N_COL)) (=> (< j N_COL) (and (>= k 0) (<= k N_LIN)))) (=> (< k N_LIN) (forall ((t Int)) (=> (and (>= t 0) (< t j)) (forall ((s Int)) (=> (and (>= s 0) (< s N_LIN)) (<= (select (select matriz t) s) maior))))))) (=> (and (< j N_COL) (> k 0)) (forall ((s Int)) (=> (and (>= s 0) (< s k)) (<= (select (select matriz j) s) maior))))))
+Verification:
+(assert (and (and (and (and (>= j 0) (<= j N_COL)) (=> (< j N_COL) (and (>= k 0) (<= k N_LIN)))) (=> (< k N_LIN) (forall ((t Int)) (=> (and (>= t 0) (< t j)) (forall ((s Int)) (=> (and (>= s 0) (< s N_LIN)) (<= (select (select matriz t) s) maior))))))) (=> (and (< j N_COL) (> k 0)) (forall ((s Int)) (=> (and (>= s 0) (< s k)) (<= (select (select matriz j) s) maior))))))
+Verification Successfully
+the total time cost:6.99s

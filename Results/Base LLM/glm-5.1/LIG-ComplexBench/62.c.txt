@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 62.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i <= n_caracter && cont_aux <= i && (\forall int k; (0 <= k && k < i) ==> input_string[k] != '\0'))
+Convert to SMT-Lib2:
+(assert (and (and (<= i n_caracter) (<= cont_aux i)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (not (= (select input_string k) 0))))))
+Verification:
+(assert (and (and (<= i n_caracter) (<= cont_aux i)) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (not (= (select input_string k) 0))))))
+Verification Successfully
+the total time cost:139.36s

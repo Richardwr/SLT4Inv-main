@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 194.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count <= n && depth_sum >= 0 && (front == rear ==> count == n) && (\forall int t; (0 <= t && t < front) ==> (tree[queue[t]].depth >= 0 && tree[queue[t]].valid == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count <= n && depth_sum >= 0 && (front == rear || count < n) && (front < rear || count == n))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (<= count n)) (>= depth_sum 0)) (or (= front rear) (< count n))) (or (< front rear) (= count n))))
+Verification:
+(assert (and (and (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (<= count n)) (>= depth_sum 0)) (or (= front rear) (< count n))) (or (< front rear) (= count n))))
+Verification Successfully
+the total time cost:18.00s

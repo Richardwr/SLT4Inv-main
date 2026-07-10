@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 306.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i <= n && (forall j. (0 <= j && j < i) ==> sp.st[0][j] == j))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && forall(j, !(0 <= j && j < i) || sp.st[0][j] == j))
+Convert to SMT-Lib2:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((j Int)) (or (not (and (<= 0 j) (< j i))) sp))))
+Verification:
+(assert (and (and (<= 0 i) (<= i n)) (forall ((j Int)) (or (not (and (<= 0 j) (< j i))) sp))))
+Verification Successfully
+the total time cost:217.92s

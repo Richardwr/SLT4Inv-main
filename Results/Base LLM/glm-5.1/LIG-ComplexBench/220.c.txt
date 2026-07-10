@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 220.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i <= n && b.rear == i && b.count == i && b.front == 0 && b.top == 0 && b.ok == true && (\forall int j; (0 <= j && j < i) ==> (b.data[j].id == j && b.data[j].value == j && b.data[j].processed == false)) && 0 <= b.front <= n && b.front == b.top && b.rear == n && sum >= b.front && (\forall int j; (0 <= j && j < b.top) ==> (b.data[j].id == j && b.data[j].value == j + 1 && b.data[j].processed == true)) && (\forall int j; (b.front <= j && j < b.rear) ==> (b.data[j].id == j && b.data[j].value == j && b.data[j].processed == false)) && 0 <= b.top <= n && b.top + processed_count == n && (\forall int j; (0 <= j && j < n) ==> b.data[j].processed == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && b.rear == i && b.count == i && b.front == 0 && b.top == 0 && b.ok == true && (\forall int j; (!(0 <= j && j < i) || (b.data[j].id == j && b.data[j].value == j && b.data[j].processed == false))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 38.5 seconds.
+the total time cost:300.02s

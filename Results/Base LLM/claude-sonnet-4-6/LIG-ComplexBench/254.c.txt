@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 254.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count <= n && depth_sum >= 0 && (\forall int t; (0 <= t && t < front) ==> (queue[t] >= 0 && queue[t] < n && tree[queue[t]].valid == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && count <= n && depth_sum >= 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (<= count n)) (>= depth_sum 0)))
+Verification:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (<= count n)) (>= depth_sum 0)))
+Verification Successfully
+the total time cost:21.40s

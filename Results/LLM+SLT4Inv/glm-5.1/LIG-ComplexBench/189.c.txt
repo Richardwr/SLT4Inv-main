@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 189.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && sum >= 0 && current_max >= 0 && (forall k. (0 <= k && k < i) ==> (items[k].prefix_sum >= items[k].value && items[k].prefix_max >= items[k].value)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 168.8 seconds.
+the total time cost:300.11s

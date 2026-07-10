@@ -1,0 +1,19 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 194.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (0 <= front && front <= rear && rear <= n && count == front && depth_sum >= 0 && (\forall int k; 0 <= k && k < rear ==> queue[k] == k) && (\forall int i; 0 <= i && i < n ==> tree[i].depth >= 0) && (\forall int p; 0 <= p && p < front ==> ((2*p+1 < n ==> 2*p+1 < rear) && (2*p+2 < n ==> 2*p+2 < rear))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 12.2 seconds.
+the total time cost:300.02s

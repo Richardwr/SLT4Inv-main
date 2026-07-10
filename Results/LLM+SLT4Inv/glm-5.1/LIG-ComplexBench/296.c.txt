@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 296.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && valid_count == i && score_sum == 3 * i && all_valid == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification Successfully
+the total time cost:96.94s

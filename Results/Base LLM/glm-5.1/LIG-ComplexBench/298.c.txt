@@ -1,0 +1,41 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 298.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && st.computed == i * m && st.reachable == i * m && st.ok == true && (\forall int x, y; x >= 0 && x < i && y >= 0 && y < m ==> grid[x][y].ways > 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && st.computed == i * m && st.reachable == i * m && st.ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && st.computed == i * m && st.reachable == i * m && st.ok == 1)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Timeout: LLM call exceeded 47.7 seconds.
+the total time cost:300.06s

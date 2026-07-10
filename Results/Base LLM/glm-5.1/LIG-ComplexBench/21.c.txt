@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 21.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(X >= -1155. && X <= 4251.)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(X >= -1155.0 && X <= 4251.0)
+Convert to SMT-Lib2:
+(assert (and (>= X (- 0 1155.0)) (<= X 4251.0)))
+Verification:
+(assert (and (>= X (- 0 1155.0)) (<= X 4251.0)))
+Verification Successfully
+the total time cost:184.92s

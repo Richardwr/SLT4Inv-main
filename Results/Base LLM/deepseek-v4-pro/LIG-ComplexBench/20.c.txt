@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 20.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (E0 >= -1.0 && E0 <= 1.0) && (i >= 0 && i <= 1000001) && (S >= -1.0 && S <= 1.0) && (E1 == 0 || E1 == E0) && (E1 != 0 || S == 0) )
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= E0 (- 0 1.0)) (<= E0 1.0)) (and (>= i 0) (<= i 1000001))) (and (>= S (- 0 1.0)) (<= S 1.0))) (or (= E1 0) (= E1 E0))) (or (not (= E1 0)) (= S 0))))
+Verification:
+(assert (and (and (and (and (and (>= E0 (- 0 1.0)) (<= E0 1.0)) (and (>= i 0) (<= i 1000001))) (and (>= S (- 0 1.0)) (<= S 1.0))) (or (= E1 0) (= E1 E0))) (or (not (= E1 0)) (= S 0))))
+Verification Successfully
+the total time cost:114.23s

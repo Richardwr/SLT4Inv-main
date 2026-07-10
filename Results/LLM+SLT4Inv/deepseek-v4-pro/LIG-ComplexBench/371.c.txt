@@ -1,0 +1,30 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 371.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (0 <= w.front && w.front <= w.rear && w.rear <= n) && (w.visited_count == w.front) && (forall j: 0 <= j < w.rear --> visited[j] == true) && (forall j: w.rear <= j < n --> visited[j] == false) && (forall j: 0 <= j < w.rear --> w.q[j] == j) && (w.front < w.rear --> w.rear == w.front + 1) && (forall u: 0 <= u < n-1 --> (g.head[u] != -1 && g.edge[g.head[u]].to == u+1 && g.edge[g.head[u]].next == -1)) && (g.head[n-1] == -1) && (edge_count == (n > 0 ? n-1 : 0)) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((0 <= w.front && w.front <= w.rear && w.rear <= n) && (w.visited_count == w.front) && (forall j: (!(j >= 0 && j < w.rear) || visited[j] == true)) && (forall j: (!(j >= w.rear && j < n) || visited[j] == false)) && (forall j: (!(j >= 0 && j < w.rear) || w.q[j] == j)) && (!(w.front < w.rear) || w.rear == w.front + 1) && (forall u: (!(u >= 0 && u < n-1) || (g.head[u] != -1 && g.edge[g.head[u]].to == u+1 && g.edge[g.head[u]].next == -1))) && (g.head[n-1] == -1) && (g.edge_count == (n > 0 ? n-1 : 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 61.6 seconds.
+the total time cost:300.08s

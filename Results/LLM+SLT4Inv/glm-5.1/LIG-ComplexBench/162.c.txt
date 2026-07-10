@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 162.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && flag == (i % 2 != 0))
+Convert to SMT-Lib2:
+(assert (and (and (<= 0 i) (<= i n)) (= flag (not (= (mod i 2) 0)))))
+Verification:
+(assert (and (and (<= 0 i) (<= i n)) (= flag (not (= (mod i 2) 0)))))
+Verification Successfully
+the total time cost:76.20s

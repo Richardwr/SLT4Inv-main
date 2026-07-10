@@ -1,0 +1,734 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 34.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT && (x < 0 || y > 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)) (or (< x 0) (> y 0))))
+Verification:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)) (or (< x 0) (> y 0))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT && LARGE_INT > -1000 && (x < 0 || y > 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)) (> LARGE_INT (- 0 1000))) (or (< x 0) (> y 0))))
+Verification:
+(assert (and (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)) (> LARGE_INT (- 0 1000))) (or (< x 0) (> y 0))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1,
+ y_0 = 0,
+ y = 0,
+ x_1 = -50,
+ LARGE_INT = -1,
+ x = -50,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(4) < Var(0),
+                   Var(8) == Store(Var(3), Var(0), Var(1)),
+                   Var(6) == Var(1) - Var(0),
+                   Var(5) == Var(0) + 1,
+                   Var(9) == Var(4) + 1,
+                   Var(7) == Var(2)))],
+ pre-f = [else ->
+          And(Var(8) == ToReal(0),
+              Var(9) == ToReal(0),
+              And(Var(4) >= -1, Var(4) <= 1),
+              Var(10) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(8),
+              Var(2) == Var(9),
+              Var(3) == Var(10))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4))),
+              Not(And(Not(Var(4) < Var(0)),
+                      Not(Var(3)[Var(4)] <= 0))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2))),
+              Not(And(Not(Var(0) <= 3*Var(1)),
+                      Not(Var(2)[Var(0)] >= 0))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4))),
+              Not(And(Not(Var(3) < Var(0)),
+                      Not(Var(4) == 0))))],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(1),
+                   Var(9) == Store(Var(3), Var(0), Var(2)),
+                   Var(10) == Store(Var(4), Var(0), -Var(2)),
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(3)[Var(0)] + Var(4)[Var(0)]),
+                   Var(6) == Var(0) + 1,
+                   Var(6) == Var(0) + 1,
+                   Var(7) == Var(1),
+                   Var(8) == Var(2)))],
+ inv-f = [else ->
+          And(And(And(And(Var(0) >= 0, Var(0) <= Var(3)),
+                      ToReal(Var(1)) ==
+                      ToReal(Var(0)*(Var(0) - 1))/ToReal(2)),
+                  ToReal(Var(2)) ==
+                  ToReal(0 - Var(0)*(Var(0) - 1))/ToReal(2)),
+              ForAll(l,
+                     Implies(And(l >= 0, l < Var(1)),
+                             ToReal(Var(5)[l]) ==
+                             ToReal(l*(l - 1))/ToReal(2))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2))),
+              Not(And(Not(Var(2) < 10),
+                      Not(Not(Var(1) == 1)))))],
+ pre-f = [else ->
+          And(Var(4) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(3))],
+ pre-f = [else ->
+          And(Var(10) == 100000,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 1,
+              Var(0) == Var(13),
+              Var(1) == Var(10),
+              Var(2) == Var(7),
+              Var(3) == Var(8),
+              Var(4) == Var(9))],
+ inv-f = [else ->
+          And(And(And(Var(0) >= 0, Var(0) <= 3000000),
+                  Var(1) >= ToReal(0) - 1000),
+              Var(1) <= 1000)],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(3),
+                   Var(1) > Var(4)[Var(0)],
+                   Var(7) == Var(4)[Var(0)],
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(4)[Var(0)] - Var(1)),
+                   Var(6) == Var(0) + 1,
+                   Var(8) ==
+                   Var(2) + Var(5)[Var(0)] + Var(0),
+                   Var(6) == Var(0) + 1,
+                   Var(9) == Var(3),
+                   Var(10) == Var(4)),
+               And(Var(0) < Var(3),
+                   Not(Var(1) > Var(4)[Var(0)]),
+                   Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)))],
+ pre-f = [else ->
+          And(Var(6) == 1/10,
+              Var(7) == 0,
+              Var(8) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(8))],
+ trans-f = [else ->
+            Or(And(Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)),
+               And(Var(1) < 10000,
+                   And(Var(1) > 10*Var(3),
+                       Var(2) >= 100*Var(0)),
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 100,
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 1,
+                   Var(5) == -Var(1),
+                   Var(7) == Var(3) + 1,
+                   Var(6) == Var(2) + 10),
+               And(Var(1) < 10000,
+                   Not(And(Var(1) > 10*Var(3),
+                           Var(2) >= 100*Var(0))),
+                   Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)))],
+ pre-f = [else ->
+          And(Var(12) == 0,
+              And(Var(7) < 10000, Var(7) > -10000),
+              And(Var(9) < 10000, Var(9) > -10000),
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(15),
+              Var(1) == Var(7),
+              Var(2) == Var(12),
+              Var(3) == Var(9),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ inv-f = [else ->
+          Or(And(And(And(And(And(And(And(Var(0) >= 1,
+                                        Var(0) <= Var(2)),
+                                     Var(2) < 100000),
+                                 Var(1) > 0),
+                             Var(1) < 10000),
+                         Var(3) > 0),
+                     Var(3) < 10000),
+                 ForAll(idx,
+                        Implies(And(idx >= 1, idx < Var(1)),
+                                Var(5)[idx] ==
+                                idx + Var(2) + Var(4)))),
+             And(And(And(And(And(And(And(Var(0) >= Var(2),
+                                        Var(2) < 100000),
+                                     Var(1) > 0),
+                                 Var(1) < 10000),
+                             Var(3) > 0),
+                         Var(3) < 10000),
+                     ForAll(idx,
+                            Implies(And(idx >= 1,
+                                        idx < Var(3)),
+                                    Var(5)[idx] ==
+                                    idx + Var(2) + Var(4)))),
+                 Implies(Var(2) >= 1, Var(0) >= 1)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT && (x < 0 || y > 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)) (or (< x 0) (> y 0))))
+Verification:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)) (or (< x 0) (> y 0))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT && LARGE_INT >= y)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)) (>= LARGE_INT y)))
+Verification:
+(assert (and (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)) (>= LARGE_INT y)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1,
+ y_0 = 0,
+ y = 0,
+ x_1 = -50,
+ LARGE_INT = -1,
+ x = -50,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(4) < Var(0),
+                   Var(8) == Store(Var(3), Var(0), Var(1)),
+                   Var(6) == Var(1) - Var(0),
+                   Var(5) == Var(0) + 1,
+                   Var(9) == Var(4) + 1,
+                   Var(7) == Var(2)))],
+ pre-f = [else ->
+          And(Var(8) == ToReal(0),
+              Var(9) == ToReal(0),
+              And(Var(4) >= -1, Var(4) <= 1),
+              Var(10) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(8),
+              Var(2) == Var(9),
+              Var(3) == Var(10))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4))),
+              Not(And(Not(Var(4) < Var(0)),
+                      Not(Var(3)[Var(4)] <= 0))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2))),
+              Not(And(Not(Var(0) <= 3*Var(1)),
+                      Not(Var(2)[Var(0)] >= 0))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4))),
+              Not(And(Not(Var(3) < Var(0)),
+                      Not(Var(4) == 0))))],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(1),
+                   Var(9) == Store(Var(3), Var(0), Var(2)),
+                   Var(10) == Store(Var(4), Var(0), -Var(2)),
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(3)[Var(0)] + Var(4)[Var(0)]),
+                   Var(6) == Var(0) + 1,
+                   Var(6) == Var(0) + 1,
+                   Var(7) == Var(1),
+                   Var(8) == Var(2)))],
+ inv-f = [else ->
+          And(And(And(And(Var(0) >= 0, Var(0) <= Var(3)),
+                      ToReal(Var(1)) ==
+                      ToReal(Var(0)*(Var(0) - 1))/ToReal(2)),
+                  ToReal(Var(2)) ==
+                  ToReal(0 - Var(0)*(Var(0) - 1))/ToReal(2)),
+              ForAll(l,
+                     Implies(And(l >= 0, l < Var(1)),
+                             ToReal(Var(5)[l]) ==
+                             ToReal(l*(l - 1))/ToReal(2))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2))),
+              Not(And(Not(Var(2) < 10),
+                      Not(Not(Var(1) == 1)))))],
+ pre-f = [else ->
+          And(Var(4) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(3))],
+ pre-f = [else ->
+          And(Var(10) == 100000,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 1,
+              Var(0) == Var(13),
+              Var(1) == Var(10),
+              Var(2) == Var(7),
+              Var(3) == Var(8),
+              Var(4) == Var(9))],
+ inv-f = [else ->
+          And(And(And(Var(0) >= 0, Var(0) <= 3000000),
+                  Var(1) >= ToReal(0) - 1000),
+              Var(1) <= 1000)],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(0) < Var(3),
+                   Var(1) > Var(4)[Var(0)],
+                   Var(7) == Var(4)[Var(0)],
+                   Var(6) == Var(0) + 1,
+                   Var(11) ==
+                   Store(Var(5),
+                         Var(0),
+                         Var(4)[Var(0)] - Var(1)),
+                   Var(6) == Var(0) + 1,
+                   Var(8) ==
+                   Var(2) + Var(5)[Var(0)] + Var(0),
+                   Var(6) == Var(0) + 1,
+                   Var(9) == Var(3),
+                   Var(10) == Var(4)),
+               And(Var(0) < Var(3),
+                   Not(Var(1) > Var(4)[Var(0)]),
+                   Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)))],
+ pre-f = [else ->
+          And(Var(6) == 1/10,
+              Var(7) == 0,
+              Var(8) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(8))],
+ trans-f = [else ->
+            Or(And(Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)),
+               And(Var(1) < 10000,
+                   And(Var(1) > 10*Var(3),
+                       Var(2) >= 100*Var(0)),
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 100,
+                   Var(4) == Var(0) + 1,
+                   Var(5) == Var(1) + 1,
+                   Var(5) == -Var(1),
+                   Var(7) == Var(3) + 1,
+                   Var(6) == Var(2) + 10),
+               And(Var(1) < 10000,
+                   Not(And(Var(1) > 10*Var(3),
+                           Var(2) >= 100*Var(0))),
+                   Var(4) == Var(0),
+                   Var(5) == Var(1),
+                   Var(6) == Var(2),
+                   Var(7) == Var(3)))],
+ pre-f = [else ->
+          And(Var(12) == 0,
+              And(Var(7) < 10000, Var(7) > -10000),
+              And(Var(9) < 10000, Var(9) > -10000),
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(15),
+              Var(1) == Var(7),
+              Var(2) == Var(12),
+              Var(3) == Var(9),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ inv-f = [else ->
+          Or(And(And(And(And(And(And(And(Var(0) >= 1,
+                                        Var(0) <= Var(2)),
+                                     Var(2) < 100000),
+                                 Var(1) > 0),
+                             Var(1) < 10000),
+                         Var(3) > 0),
+                     Var(3) < 10000),
+                 ForAll(idx,
+                        Implies(And(idx >= 1, idx < Var(1)),
+                                Var(5)[idx] ==
+                                idx + Var(2) + Var(4)))),
+             And(And(And(And(And(And(And(Var(0) >= Var(2),
+                                        Var(2) < 100000),
+                                     Var(1) > 0),
+                                 Var(1) < 10000),
+                             Var(3) > 0),
+                         Var(3) < 10000),
+                     ForAll(idx,
+                            Implies(And(idx >= 1,
+                                        idx < Var(3)),
+                                    Var(5)[idx] ==
+                                    idx + Var(2) + Var(4)))),
+                 Implies(Var(2) >= 1, Var(0) >= 1)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -999,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -1000,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -999,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1000,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1000,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -1000,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -999,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -1000,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[y_0 = -1000,
+ LARGE_INT_0 = -1000,
+ y = -1000,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1000,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y < LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (< y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -999,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -999,
+ x = -50,
+ NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert(x >= -50 && y > -1000 && y <= LARGE_INT)
+Convert to SMT-Lib2:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Verification:
+(assert (and (and (>= x (- 0 50)) (> y (- 0 1000))) (<= y LARGE_INT)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[LARGE_INT_0 = -1000,
+ y_0 = -999,
+ y = -999,
+ x_1 = -50,
+ LARGE_INT = -1000,
+ x = -50,
+ NULL = 0]
+Reach max iteration limit: 20
+the total time cost:233.69s

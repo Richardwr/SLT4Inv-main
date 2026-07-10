@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 256.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i>=0&&i<=n)&&assert((\forall int k;k>=0&&k<i==>gs.degree[k]==0))&&assert((\forall int k;k>=0&&k<i==>visited[k]==0))&&assert(j>=0&&j<=n)&&assert((\forall int k;k>=0&&k<i==>(\forall int l;l>=0&&l<n==>adj[k][l]==(k!=l))))&&assert((\forall int l;l>=0&&l<j==>adj[i][l]==(i!=l)))&&assert(gs.symmetric==1)&&assert(gs.edges==i*(n-1))&&assert((\forall int k;k>=0&&k<i==>gs.degree[k]==n-1))&&assert((\forall int k1;k1>=0&&k1<n==>(\forall int k2;k2>=0&&k2<n==>adj[k1][k2]==(k1!=k2))))&&assert(gs.edges==i*(n-1)+j-(i<j))&&assert(gs.degree[i]==j-(i<j))&&assert(front>=0&&front<=rear&&rear<=n)&&assert(seen==front)&&assert(gs.edges==n*(n-1))&&assert((\forall int k;k>=0&&k<n==>gs.degree[k]==n-1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 76.1 seconds.
+the total time cost:300.07s

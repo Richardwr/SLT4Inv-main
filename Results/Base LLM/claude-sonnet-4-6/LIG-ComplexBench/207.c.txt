@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 207.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(forward_count >= 0 && forward_count <= n && (p == NULL || (forward_count < n && forward_count >= 0)) && (p == NULL ==> forward_count <= n))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= forward_count 0) (<= forward_count n)) (or (= p NULL) (and (< forward_count n) (>= forward_count 0)))) (=> (= p NULL) (<= forward_count n))))
+Verification:
+(assert (and (and (and (>= forward_count 0) (<= forward_count n)) (or (= p NULL) (and (< forward_count n) (>= forward_count 0)))) (=> (= p NULL) (<= forward_count n))))
+Verification Successfully
+the total time cost:5.60s

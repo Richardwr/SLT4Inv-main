@@ -1,0 +1,58 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 255.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(\forall int t; (0 <= t && t < i) ==> (b.data[t].id == t && b.data[t].value == t && b.data[t].processed == 0 && b.rear == i && b.count == i && i >= 0 && i <= n))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(b.rear == i && b.count == i && i >= 0 && i <= n && (i == 0 || (i > 0 && b.data[0].id == 0 && b.data[0].value == 0 && b.data[0].processed == 0)) && (i <= 1 || (i > 1 && b.data[1].id == 1 && b.data[1].value == 1 && b.data[1].processed == 0)) && (i <= 2 || (i > 2 && b.data[2].id == 2 && b.data[2].value == 2 && b.data[2].processed == 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(b.rear == i && b.count == i && b.front == 0 && b.top == 0 && b.ok == true && i >= 0 && i <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(b.rear == i && b.count == i && b.front == 0 && b.top == 0 && i >= 0 && i <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(rear == i && count == i && front == 0 && top == 0 && i >= 0 && i <= n)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (= rear i) (= count i)) (= front 0)) (= top 0)) (>= i 0)) (<= i n)))
+Verification:
+(assert (and (and (and (and (and (= rear i) (= count i)) (= front 0)) (= top 0)) (>= i 0)) (<= i n)))
+Verification Successfully
+the total time cost:85.65s

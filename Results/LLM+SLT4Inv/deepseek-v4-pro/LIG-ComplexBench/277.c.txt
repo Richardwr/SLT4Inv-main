@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 277.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= front && front <= rear && rear <= n && seen == front && (front == 0 ==> (visited[0] && (forall i: i != 0 ==> !visited[i]))) && (front > 0 ==> (forall i: visited[i])))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (<= 0 front) (<= front rear)) (<= rear n)) (= seen front)) (=> (= front 0) (and (select visited 0) (forall ((i Int)) (=> (not (= i 0)) (not (select visited i))))))) (=> (> front 0) (forall ((i Int)) (select visited i)))))
+Verification:
+(assert (and (and (and (and (and (<= 0 front) (<= front rear)) (<= rear n)) (= seen front)) (=> (= front 0) (and (select visited 0) (forall ((i Int)) (=> (not (= i 0)) (not (select visited i))))))) (=> (> front 0) (forall ((i Int)) (select visited i)))))
+Verification Successfully
+the total time cost:111.81s

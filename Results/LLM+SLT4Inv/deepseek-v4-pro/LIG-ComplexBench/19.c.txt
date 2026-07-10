@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 19.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((A >= -20.0 && A <= 20.0) && (B >= -20.0 && B <= 20.0) && (X >= -20.0 && X <= 20.0))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= A (- 0 20.0)) (<= A 20.0)) (and (>= B (- 0 20.0)) (<= B 20.0))) (and (>= X (- 0 20.0)) (<= X 20.0))))
+Verification:
+(assert (and (and (and (>= A (- 0 20.0)) (<= A 20.0)) (and (>= B (- 0 20.0)) (<= B 20.0))) (and (>= X (- 0 20.0)) (<= X 20.0))))
+Verification Successfully
+the total time cost:69.44s

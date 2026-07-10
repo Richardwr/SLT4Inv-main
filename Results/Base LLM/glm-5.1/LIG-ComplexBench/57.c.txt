@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 57.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(sn == (i - 1) * a && 1 <= i && i <= 6)
+Convert to SMT-Lib2:
+(assert (and (and (= sn (* (- i 1) a)) (<= 1 i)) (<= i 6)))
+Verification:
+(assert (and (and (= sn (* (- i 1) a)) (<= 1 i)) (<= i 6)))
+Verification Successfully
+the total time cost:27.31s

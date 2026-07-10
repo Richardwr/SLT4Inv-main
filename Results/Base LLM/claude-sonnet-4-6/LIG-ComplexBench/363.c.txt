@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 363.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && (all_ok == true || all_ok == false) && (g == ng || (g < ng && groups[g].sum == 0 && groups[g].weight_sum == 0 && groups[g].active_count == 0)) && (\forall int t; (t >= 0 && t < g) ==> (groups[t].sum == ni && groups[t].weight_sum == ni && groups[t].active_count == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == 0 || (g > 0 && g <= ng)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)) (or (= g 0) (and (> g 0) (<= g ng)))))
+Verification:
+(assert (and (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)) (or (= g 0) (and (> g 0) (<= g ng)))))
+Verification Successfully
+the total time cost:20.41s

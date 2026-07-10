@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 43.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(x + y == n)
+Convert to SMT-Lib2:
+(assert (= (+ x y) n))
+Verification:
+(assert (= (+ x y) n))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[x_0 = 1, n_0 = 0, y_1 = 0, x = 1, n = 0, NULL = 0, y = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(x >= 0 && y >= 0)
+Convert to SMT-Lib2:
+(assert (and (>= x 0) (>= y 0)))
+Verification:
+(assert (and (>= x 0) (>= y 0)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[x_0 = -1, y_1 = 0, x = -1, n_0 = 0, n = 0, NULL = 0, y = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 160.9 seconds.
+the total time cost:300.11s

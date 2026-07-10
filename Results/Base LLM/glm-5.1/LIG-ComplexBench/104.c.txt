@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 104.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(sum <= n && (sum >= n || p == &nodes[sum]) && (sum < n || p == NULL))
+Convert to SMT-Lib2:
+(assert (and (and (<= sum n) (or (>= sum n) (= p (select nodes sum)))) (or (< sum n) (= p NULL))))
+Verification:
+(assert (and (and (<= sum n) (or (>= sum n) (= p (select nodes sum)))) (or (< sum n) (= p NULL))))
+Verification Successfully
+the total time cost:165.81s

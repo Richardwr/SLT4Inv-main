@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 219.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(front >= 0 && front <= rear && rear <= n && count == front && depth_sum >= 0 && (front == 0 || (front > 0 && queue[front-1] >= 0 && queue[front-1] < n)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= depth_sum 0)) (or (= front 0) (and (and (> front 0) (>= (select queue (- front 1)) 0)) (< (select queue (- front 1)) n)))))
+Verification:
+(assert (and (and (and (and (and (>= front 0) (<= front rear)) (<= rear n)) (= count front)) (>= depth_sum 0)) (or (= front 0) (and (and (> front 0) (>= (select queue (- front 1)) 0)) (< (select queue (- front 1)) n)))))
+Verification Successfully
+the total time cost:5.71s

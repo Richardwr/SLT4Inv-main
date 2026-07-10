@@ -1,0 +1,238 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 184.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && ok == (\forall int t; (t >= 0 && t < i) ==> (2*t+1 >= n || heap[t] >= heap[2*t+1]) && (2*t+2 >= n || heap[t] >= heap[2*t+2])))
+Convert to SMT-Lib2:
+(assert (and (and (>= i 0) (<= i n)) (= ok (forall ((t Int)) (=> (and (>= t 0) (< t i)) (and (or (>= (+ (* 2 t) 1) n) (>= (select heap t) (select heap (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select heap t) (select heap (+ (* 2 t) 2))))))))))
+Verification:
+(assert (and (and (>= i 0) (<= i n)) (= ok (forall ((t Int)) (=> (and (>= t 0) (< t i)) (and (or (>= (+ (* 2 t) 1) n) (>= (select heap t) (select heap (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select heap t) (select heap (+ (* 2 t) 2))))))))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[n = 4,
+ heap = Store(Store(Store(Store(K(Int, 22), 1, 0), 0, 28099),
+                    3,
+                    28100),
+              2,
+              0),
+ i = 0,
+ left! = 1,
+ NULL = 0,
+ i! = 1,
+ right! = 2,
+ n! = 4,
+ right = 3,
+ ok = If(ForAll(t,
+                Or(Not(And(t >= 0, Not(0 <= t))),
+                   And(Or(t >= 2,
+                          If(2 == t,
+                             0,
+                             If(3 == t,
+                                28100,
+                                Store(Store(K(Int, 22),
+                                        1,
+                                        0),
+                                      0,
+                                      28099)[t])) >=
+                          Store(Store(Store(Store(K(Int, 22),
+                                        1,
+                                        0),
+                                        0,
+                                        28099),
+                                      3,
+                                      28100),
+                                2,
+                                0)[1 + 2*t]),
+                       Or(t >= 1,
+                          If(2 == t,
+                             0,
+                             If(3 == t,
+                                28100,
+                                Store(Store(K(Int, 22),
+                                        1,
+                                        0),
+                                      0,
+                                      28099)[t])) >=
+                          Store(Store(Store(Store(K(Int, 22),
+                                        1,
+                                        0),
+                                        0,
+                                        28099),
+                                      3,
+                                      28100),
+                                2,
+                                0)[2 + 2*t])))),
+         1,
+         0),
+ ok! = 0,
+ heap! = Store(Store(Store(Store(K(Int, 22), 1, 0), 0, 4),
+                     3,
+                     28100),
+               2,
+               0),
+ left = 2,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(1)%2 == 0,
+                   Var(5) == Store(Var(2), Var(1), 0),
+                   Var(5) == Store(Var(2), Var(1), 1),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)),
+               And(Var(1) < Var(0),
+                   Not(Var(1)%2 == 0),
+                   Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)))],
+ pre-f = [else ->
+          And(Var(4) >= 0,
+              Var(4) <= 1000,
+              Var(8) == 0,
+              Var(9) == ToReal(1)/ToReal(1000),
+              Var(10) == 0,
+              Var(0) == Var(4),
+              Var(1) == Var(10),
+              Var(2) == Var(8),
+              Var(3) == Var(9))],
+ inv-f = [else ->
+          And(And(And(And(Var(1) >= 0, Var(1) <= Var(2)),
+                      Var(2) == Var(3)),
+                  Var(1) <= Var(3)),
+              Or(Var(1) < Var(2),
+                 And(Var(1) == Var(2),
+                     Var(6) == If(False, 1, 0))))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ pre-f = [else ->
+          And(Var(5) > 0,
+              Var(5) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == Var(12)/ToReal(Var(5)),
+              Var(0) == Var(5),
+              Var(1) == Var(11),
+              Var(2) == Var(7),
+              Var(3) == Var(12),
+              Var(4) == Var(13))],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ inv-f = [else ->
+          And(And(And(Var(1) >= 0, Var(1) <= Var(0)),
+                  Var(5) >= 0),
+              Var(5) <= Var(1))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ trans-f = [else ->
+            Or(And(Var(6) == Var(0),
+                   Var(7) == Var(1),
+                   Var(8) == Var(2),
+                   Var(9) == Var(3),
+                   Var(10) == Var(4),
+                   Var(11) == Var(5)),
+               And(Var(2) < Var(3),
+                   Var(6) == Store(Var(0), Var(5), 1),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && n >= 1 && n <= MAX_SIZE && (
+orall int j; (j >= 0 && j < n) ==> heap[j] == n - j) && ok == (
+orall int t; (t >= 0 && t < i) ==> ((2*t+1 >= n || heap[t] >= heap[2*t+1]) && (2*t+2 >= n || heap[t] >= heap[2*t+2]))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && n >= 1 && n <= MAX_SIZE && (forall int j; (j >= 0 && j < n) ==> heap[j] == n - j) && ok == (forall int t; (t >= 0 && t < i) ==> ((2*t+1 >= n || heap[t] >= heap[2*t+1]) && (2*t+2 >= n || heap[t] >= heap[2*t+2]))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (forall ((j Int)) (=> (and (>= j 0) (< j n)) (= (select heap j) (- n j))))) (= ok (forall ((t Int)) (=> (and (>= t 0) (< t i)) (and (or (>= (+ (* 2 t) 1) n) (>= (select heap t) (select heap (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select heap t) (select heap (+ (* 2 t) 2))))))))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (forall ((j Int)) (=> (and (>= j 0) (< j n)) (= (select heap j) (- n j))))) (= ok (forall ((t Int)) (=> (and (>= t 0) (< t i)) (and (or (>= (+ (* 2 t) 1) n) (>= (select heap t) (select heap (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select heap t) (select heap (+ (* 2 t) 2))))))))))
+Verification Successfully
+the total time cost:34.72s

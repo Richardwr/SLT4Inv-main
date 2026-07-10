@@ -1,0 +1,52 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 330.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(pool.free_count >= 0 && alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok == true && (pool.free_head == -1) == (pool.free_count == 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(pool.free_count >= 0 && alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok == true && ((pool.free_head == -1 && pool.free_count == 0) || (pool.free_head != -1 && pool.free_count != 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(pool.free_count >= 0 && alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok == true && ((pool.free_head == -1 && pool.free_count == 0) || (pool.free_head >= 0 && pool.free_count > 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(pool.free_count >= 0 && alloc_count == pool.used_count && alloc_count + pool.free_count == n && pool.ok && ((pool.free_head == -1 && pool.free_count == 0) || (pool.free_head >= 0 && pool.free_count > 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Timeout: LLM call exceeded 28.0 seconds.
+the total time cost:300.04s

@@ -1,0 +1,30 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 221.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= front && front <= rear && rear <= n && seen == front && (\forall int k; (0 <= k && k < n) ==> (visited[k] == (\exists int t; (0 <= t && t < rear) && queue[t] == k))) && (\forall int k; (0 <= k && k < front) ==> (\forall int j; (0 <= j && j < n) ==> (adj[queue[k]][j] ==> visited[j]))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= front && front <= rear && rear <= n && seen == front && (\forall int k; (!(0 <= k && k < n) || (visited[k] == (\exists int t; (0 <= t && t < rear && queue[t] == k))))) && (\forall int k; (!(0 <= k && k < front) || (\forall int j; (!(0 <= j && j < n) || (!adj[queue[k]][j] || visited[j]))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 43.5 seconds.
+the total time cost:300.06s

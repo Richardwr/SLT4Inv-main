@@ -1,0 +1,226 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 255.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= n && processed_count == n - b.top)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= b.top && b.top + processed_count <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= n && (b.top == 0 || processed_count <= b.top))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= b.top && (b.top == 0 || (b.top > 0 && processed_count >= 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= b.rear && processed_count >= 0 && processed_count <= b.top && b.rear == n && b.front >= 0 && b.front <= b.rear)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= n && b.rear == n && b.front == b.rear && b.ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count <= b.top && b.rear == n && b.front == b.rear && b.ok == true && b.top <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && processed_count + b.top == n && processed_count <= n && b.rear == n && b.front == b.rear && b.ok == true && b.top <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE && (b.top == 0 || (b.top > 0 && b.data[b.top - 1].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE && (b.top == 0 || (b.top > 0 && b.data[b.top - 1].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE && (b.top == 0 || (b.top > 0 && b.data[b.top - 1].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE && (b.top == 0 || (b.top > 0 && b.data[b.top - 1].processed == true)) && b.front >= 0 && b.front <= MAX_SIZE)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert(b.top >= 0 && b.top <= n && processed_count >= 0 && (processed_count + b.top) == n && b.rear == n && b.front == n && b.ok == true && b.top <= MAX_SIZE && n <= MAX_SIZE && b.count == n && sum >= n && n >= 0 && b.rear <= MAX_SIZE && b.front >= 0 && b.front <= MAX_SIZE && (b.top == 0 || b.data[b.top - 1].processed == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:162.32s

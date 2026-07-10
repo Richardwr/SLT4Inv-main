@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 123.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (i < n ==> (j >= 0 && j <= m && row_sum[i] >= 0 && row_sum[i] <= m && (\forall int t; (0 <= t && t < j) ==> a[i][t] == 1) && row_sum[i] == j)) && (\forall int k; (0 <= k && k < i) ==> row_sum[k] == m))
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (=> (< i n) (and (and (and (and (and (>= j 0) (<= j m)) (>= (select row_sum i) 0)) (<= (select row_sum i) m)) (forall ((t Int)) (=> (and (<= 0 t) (< t j)) (= (select (select a i) t) 1)))) (= (select row_sum i) j)))) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select row_sum k) m)))))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (=> (< i n) (and (and (and (and (and (>= j 0) (<= j m)) (>= (select row_sum i) 0)) (<= (select row_sum i) m)) (forall ((t Int)) (=> (and (<= 0 t) (< t j)) (= (select (select a i) t) 1)))) (= (select row_sum i) j)))) (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (= (select row_sum k) m)))))
+Verification Successfully
+the total time cost:8.58s

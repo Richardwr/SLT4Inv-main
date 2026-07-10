@@ -1,0 +1,125 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 327.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && (all_ok == true || all_ok == false) && (g == ng || groups[g].sum == 0) && (
+orall int t; (t >= 0 && t < g) ==> (groups[t].sum == ni && groups[t].active_count == ni && groups[t].weight_sum == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && (g == ng || groups[g].sum == 0) && (forall int t; (t >= 0 && t < g) ==> (groups[t].sum == ni && groups[t].active_count == ni && groups[t].weight_sum == ni)) && all_ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && (g == ng || groups[g].sum == 0) && (g == 0 || (g >= 1 && groups[0].sum == ni && groups[0].active_count == ni && groups[0].weight_sum == ni)) && (g == 0 || g == 1 || (g >= 2 && groups[1].sum == ni && groups[1].active_count == ni && groups[1].weight_sum == ni)) && all_ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && (g == ng || groups[g].sum == 0) && (g == 0 || groups[g - 1].sum == ni) && (g == 0 || groups[g - 1].active_count == ni) && (g == 0 || groups[g - 1].weight_sum == ni) && all_ok == true)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == ng || groups[g].sum == 0) && (g == ng || groups[g].active_count == 0) && (g == ng || groups[g].weight_sum == 0) && (g == 0 || groups[g - 1].sum == ni) && (g == 0 || groups[g - 1].active_count == ni) && (g == 0 || groups[g - 1].weight_sum == ni))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g >= ng || groups[g].sum == 0) && (g >= ng || groups[g].active_count == 0) && (g >= ng || groups[g].weight_sum == 0) && (g <= 0 || groups[g - 1].sum == ni) && (g <= 0 || groups[g - 1].active_count == ni) && (g <= 0 || groups[g - 1].weight_sum == ni))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == 0 || groups[g - 1].sum == ni) && (g == 0 || groups[g - 1].active_count == ni) && (g == 0 || groups[g - 1].weight_sum == ni) && (g >= ng || (groups[g].sum == 0 && groups[g].active_count == 0 && groups[g].weight_sum == 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == 0 || groups[g - 1].sum == ni) && (g == 0 || groups[g - 1].active_count == ni) && (g == 0 || groups[g - 1].weight_sum == ni) && (g == ng || (groups[g].sum == 0 && groups[g].active_count == 0 && groups[g].weight_sum == 0)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == 0 || (groups[g - 1].sum == ni && groups[g - 1].active_count == ni && groups[g - 1].weight_sum == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true && (g == 0 || (g > 0 && groups[g - 1].sum == ni && groups[g - 1].active_count == ni && groups[g - 1].weight_sum == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification Successfully
+the total time cost:113.80s

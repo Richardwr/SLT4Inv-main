@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 184.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && n >= 1 && n <= MAX_SIZE && (\forall int k; (0 <= k && k < n) ==> heap[k] == n - k) && ok == (\forall int k; (0 <= k && k < i) ==> (2*k+1 >= n || heap[k] >= heap[2*k+1]) && (2*k+2 >= n || heap[k] >= heap[2*k+2])))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (<= 0 i) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select heap k) (- n k))))) (= ok (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (and (or (>= (+ (* 2 k) 1) n) (>= (select heap k) (select heap (+ (* 2 k) 1)))) (or (>= (+ (* 2 k) 2) n) (>= (select heap k) (select heap (+ (* 2 k) 2))))))))))
+Verification:
+(assert (and (and (and (and (and (<= 0 i) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select heap k) (- n k))))) (= ok (forall ((k Int)) (=> (and (<= 0 k) (< k i)) (and (or (>= (+ (* 2 k) 1) n) (>= (select heap k) (select heap (+ (* 2 k) 1)))) (or (>= (+ (* 2 k) 2) n) (>= (select heap k) (select heap (+ (* 2 k) 2))))))))))
+Verification Successfully
+the total time cost:185.35s

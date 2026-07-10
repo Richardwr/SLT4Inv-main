@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 130.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((p == NULL) || (p->data >= 0 && p->data < n && ok == true))
+Convert to SMT-Lib2:
+(assert (or (= p NULL) (=> p (=> (and (>= data 0) p) (and (< data n) (= ok true))))))
+Verification:
+(assert (or (= p NULL) (=> p (=> (and (>= data 0) p) (and (< data n) (= ok true))))))
+Verification Successfully
+the total time cost:5.47s

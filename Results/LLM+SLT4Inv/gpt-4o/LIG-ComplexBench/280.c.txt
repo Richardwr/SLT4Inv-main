@@ -1,0 +1,8 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 280.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Error: RuntimeError('PermissionDeniedError("Error code: 403 - {\'error\': {\'message\': \'token quota is not enough, token remain quota: ＄0.666586, need quota: ＄0.903680 (request id: 202606151700219781666798268d9d6dCz5AtoC)\', \'type\': \'new_api_error\', \'param\': \'\', \'code\': \'pre_consume_token_quota_failed\'}}")')
+the total time cost:3.27s

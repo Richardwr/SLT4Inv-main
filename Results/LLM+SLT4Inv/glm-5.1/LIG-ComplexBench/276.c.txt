@@ -1,0 +1,19 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 276.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0 && i <= n && b.rear == i && b.count == i && b.front == 0 && b.top == 0 && b.ok == true && sum == 0 && processed_count == 0 && (forall k: 0 <= k && k < i => b.data[k].value == k && b.data[k].processed == false)) || (b.front >= 0 && b.front <= n && b.rear == n && b.top == b.front && b.count == n && b.ok == true && sum >= b.front && processed_count == 0 && (forall k: 0 <= k && k < b.front => b.data[k].processed == true) && (forall k: b.front <= k && k < n => b.data[k].processed == false && b.data[k].value == k)) || (b.top >= 0 && b.top <= n && b.rear == n && b.front == n && b.count == n && b.ok == true && processed_count == n - b.top && sum >= n && (forall k: 0 <= k && k < n => b.data[k].processed == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Timeout: LLM call exceeded 35.0 seconds.
+the total time cost:300.05s

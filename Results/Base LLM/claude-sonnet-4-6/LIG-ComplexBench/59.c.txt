@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 59.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((x >= 100 || z <= 100) || (x < 100 && z > 100))
+Convert to SMT-Lib2:
+(assert (or (or (>= x 100) (<= z 100)) (and (< x 100) (> z 100))))
+Verification:
+(assert (or (or (>= x 100) (<= z 100)) (and (< x 100) (> z 100))))
+Verification Successfully
+the total time cost:5.59s

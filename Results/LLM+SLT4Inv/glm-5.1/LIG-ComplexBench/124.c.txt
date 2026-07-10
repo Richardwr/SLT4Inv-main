@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 124.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(j >= 0 && j <= m && (\forall int k; (0 <= k && k < j) ==> col_sum[k] == n))
+Convert to SMT-Lib2:
+(assert (and (and (>= j 0) (<= j m)) (forall ((k Int)) (=> (and (<= 0 k) (< k j)) (= (select col_sum k) n)))))
+Verification:
+(assert (and (and (>= j 0) (<= j m)) (forall ((k Int)) (=> (and (<= 0 k) (< k j)) (= (select col_sum k) n)))))
+Verification Successfully
+the total time cost:138.37s

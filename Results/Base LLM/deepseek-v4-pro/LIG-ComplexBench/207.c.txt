@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 207.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(((p == NULL && forward_count == n) || (p != NULL && forward_count < n && p == &nodes[forward_count])) && values_ok == true)
+Convert to SMT-Lib2:
+(assert (and (or (and (= p NULL) (= forward_count n)) (and (and (not (= p NULL)) (< forward_count n)) (= p (select nodes forward_count)))) (= values_ok true)))
+Verification:
+(assert (and (or (and (= p NULL) (= forward_count n)) (and (and (not (= p NULL)) (< forward_count n)) (= p (select nodes forward_count)))) (= values_ok true)))
+Verification Successfully
+the total time cost:49.70s

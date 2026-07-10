@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 25.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(j == 10 && i >= 0 && i <= 10)
+Convert to SMT-Lib2:
+(assert (and (and (= j 10) (>= i 0)) (<= i 10)))
+Verification:
+(assert (and (and (= j 10) (>= i 0)) (<= i 10)))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[j = 0, i_1 = 0, i = 0, j_1 = 0, NULL = 0]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((j == 0 && i == 0) || (j == 10 && i >= 0 && i <= 10))
+Convert to SMT-Lib2:
+(assert (or (and (= j 0) (= i 0)) (and (and (= j 10) (>= i 0)) (<= i 10))))
+Verification:
+(assert (or (and (= j 0) (= i 0)) (and (and (= j 10) (>= i 0)) (<= i 10))))
+Verification Successfully
+the total time cost:24.40s

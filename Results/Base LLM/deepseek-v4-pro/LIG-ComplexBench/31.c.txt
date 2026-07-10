@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 31.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i + 2*j == 21 && j >= 6)
+Convert to SMT-Lib2:
+(assert (and (= (+ i (* 2 j)) 21) (>= j 6)))
+Verification:
+(assert (and (= (+ i (* 2 j)) 21) (>= j 6)))
+Verification Successfully
+the total time cost:61.10s

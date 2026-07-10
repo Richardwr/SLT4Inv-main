@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 107.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && n >= 1 && n <= MAX_SIZE && (heap_ok == true || heap_ok == false) && (\forall int t; (0 <= t && t < i) ==> (2*t+1 >= n || tree[t] >= tree[2*t+1]) && (2*t+2 >= n || tree[t] >= tree[2*t+2]) || heap_ok == false))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (or (= heap_ok true) (= heap_ok false))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (or (and (or (>= (+ (* 2 t) 1) n) (>= (select tree t) (select tree (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select tree t) (select tree (+ (* 2 t) 2))))) (= heap_ok false))))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= n 1)) (<= n MAX_SIZE)) (or (= heap_ok true) (= heap_ok false))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (or (and (or (>= (+ (* 2 t) 1) n) (>= (select tree t) (select tree (+ (* 2 t) 1)))) (or (>= (+ (* 2 t) 2) n) (>= (select tree t) (select tree (+ (* 2 t) 2))))) (= heap_ok false))))))
+Verification Successfully
+the total time cost:7.41s

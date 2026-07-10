@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 268.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= -1 && i < n && count == n && depth_sum >= 0 && ok == (\forall int k; (i < k && k < n) ==> tree[k].subtree_size > 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= -1 && i < n && count == n && depth_sum >= 0 && ok == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i (- 0 1)) (< i n)) (= count n)) (>= depth_sum 0)) (= ok true)))
+Verification:
+(assert (and (and (and (and (>= i (- 0 1)) (< i n)) (= count n)) (>= depth_sum 0)) (= ok true)))
+Verification Successfully
+the total time cost:245.93s

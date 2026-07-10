@@ -1,0 +1,36 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 348.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(alloc_count == pool.used_count && alloc_count + pool.free_count == n && alloc_count >= 0 && alloc_count <= n && (alloc_count < n ? pool.free_head == alloc_count : pool.free_head == -1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(alloc_count == pool.used_count && alloc_count + pool.free_count == n && alloc_count >= 0 && alloc_count <= n && ((alloc_count < n && pool.free_head == alloc_count) || (alloc_count == n && pool.free_head == -1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(alloc_count == pool_used_count && alloc_count + pool_free_count == n && alloc_count >= 0 && alloc_count <= n && ((alloc_count < n && pool_free_head == alloc_count) || (alloc_count == n && pool_free_head == -1)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (= alloc_count pool_used_count) (= (+ alloc_count pool_free_count) n)) (>= alloc_count 0)) (<= alloc_count n)) (or (and (< alloc_count n) (= pool_free_head alloc_count)) (and (= alloc_count n) (= pool_free_head (- 0 1))))))
+Verification:
+(assert (and (and (and (and (= alloc_count pool_used_count) (= (+ alloc_count pool_free_count) n)) (>= alloc_count 0)) (<= alloc_count n)) (or (and (< alloc_count n) (= pool_free_head alloc_count)) (and (= alloc_count n) (= pool_free_head (- 0 1))))))
+Verification Successfully
+the total time cost:179.51s

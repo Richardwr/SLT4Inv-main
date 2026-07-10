@@ -1,0 +1,1426 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 145.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0 && i <= n) && count >= 0 && count <= i && (\forall int t; (0 <= t && t < i) ==> (a[t] == t)) && (\forall int t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count >= 1))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= count 0)) (<= count i)) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= count 0)) (<= count i)) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[a = K(Int, -1),
+ n = 0,
+ count = 0,
+ i = 0,
+ threshold = -1,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(13) == Var(6)))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (\forall int t; (0 <= t && t < i) ==> (a[t] == t)) && (\forall int t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> count >= (\sum int k; (0 <= k && k < i && a[k] > threshold); 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall int t; (0 <= t && t < i) ==> (a[t] == t)) && (forall int t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> count == (sum int k; (0 <= k && k < i && a[k] > threshold); 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall int t; (0 <= t && t < i) && (a[t] == t)) && (forall int t; (0 <= t && t < i) && ((a[t] > threshold) && count == (sum int k; (0 <= k && k < i && (a[k] > threshold)); 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (count == (sum k; (0 <= k && k < i && a[k] > threshold); 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) -> (a[t] == t)) && (count == (sum k; (0 <= k && k < i && a[k] > threshold); 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) && (a[t] == t) && ((a[t] > threshold) == (count == (sum k; (0 <= k && k < i && a[k] > threshold); 1)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) => (a[t] == t)) && (forall t; (0 <= t && t < i) => ((a[t] > threshold) == ((sum k; (0 <= k && k < i && a[k] > threshold); 1) == count))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i) && ((a[t] > threshold) == (count >= 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (= (> (select a t) threshold) (>= count 0))))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (and (and (<= 0 t) (< t i)) (= (> (select a t) threshold) (>= count 0))))))
+Failure Type: INIT_FAILURE
+Verifiy Failed , the CounterExample :
+[n_0 = 0,
+ threshold_1 = 10,
+ i_1 = 0,
+ count = 0,
+ i_2 = 0,
+ count_1 = 0,
+ a_0 = K(Int, 0),
+ a = K(Int, 0),
+ threshold = 10,
+ i = 0,
+ n = 0,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count > 0))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (> count 0))))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (> count 0))))))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[a = K(Int, -1),
+ n = 0,
+ count = 0,
+ i = 0,
+ threshold = -1,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(13) == Var(6)))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= i) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count >= 1))) && (n >= 0 && n <= 1000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count i))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[a = K(Int, -1),
+ n = 0,
+ count = 0,
+ i = 0,
+ threshold = -1,
+ NULL = 0,
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(13) == Var(6)))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count >= 1))) && (n >= 0 && n <= 1000))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count n))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count n))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[count! = 1001,
+ n = 1000,
+ i = 0,
+ i! = 1,
+ a = Store(K(Int, 11), 0, 1),
+ n! = 1000,
+ threshold = 0,
+ NULL = 0,
+ count = 1000,
+ threshold! = 0,
+ a! = Store(K(Int, 11), 0, 0),
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ Ext = [else -> 0],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count >= 1))) && (n >= 0 && n <= 1000) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count == (count - 1 + 1)))))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count n))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (= count (+ (- count 1) 1)))))))
+Verification:
+(assert (and (and (and (and (and (and (>= i 0) (<= i n)) (and (>= count 0) (<= count n))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (= (select a t) t)))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (>= count 1))))) (and (>= n 0) (<= n 1000))) (forall ((t Int)) (=> (and (<= 0 t) (< t i)) (=> (> (select a t) threshold) (= count (+ (- count 1) 1)))))))
+Failure Type: INDUCTIVE_FAILURE
+Verifiy Failed , the CounterExample :
+[count! = 3,
+ n = 2,
+ NULL = 0,
+ i = 1,
+ i! = 2,
+ a = Store(Store(K(Int, 12), 1, 1001), 0, 0),
+ n! = 2,
+ threshold = 999,
+ count = 2,
+ threshold! = 999,
+ a! = Store(Store(K(Int, 12), 1, 1), 0, 0),
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(3) < Var(2),
+                   Var(1) < 1000,
+                   Var(5) == Store(Var(0), Var(1), Var(3)),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(8) == Var(3) + 1,
+                   Var(7) == Var(2)),
+               And(Var(3) < Var(2),
+                   Not(Var(1) < 1000),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ trans-f = [else ->
+            Or(And(Var(3) == Var(0),
+                   Var(4) == Var(1),
+                   Var(5) == Var(2)),
+               And(Var(1) < Var(0),
+                   Var(5) ==
+                   Store(Var(2), Var(1), Var(0) - Var(1)),
+                   Var(4) == Var(1) + 1,
+                   Var(4) == Var(1) + 1,
+                   Var(3) == Var(0)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 1000,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(13),
+              Var(2) == Var(8),
+              Var(3) == Var(9),
+              Var(4) == Var(14),
+              Var(5) == Var(11))],
+ inv-f = [else ->
+          And(And(And(And(And(And(And(And(And(And(And(Var(3) >=
+                                        Var(1),
+                                        Var(3) <= Var(2)),
+                                        Var(5) ==
+                                        Var(3) - Var(1)),
+                                        ForAll(t,
+                                        And(And(Var(2) <= t,
+                                        t < Var(4)),
+                                        Var(5)[t] == 1))),
+                                        Var(0) >= 0),
+                                      Var(0) <= 1000),
+                                  Var(1) >= 0),
+                              Var(2) <= Var(0)),
+                          Var(1) <= Var(2)),
+                      Var(3) >= 0),
+                  Var(2) >= Var(1)),
+              Var(5) >= 0)],
+ pre-f = [else ->
+          And(Var(8) >= 0,
+              Var(8) <= 1000,
+              Var(10) == 0,
+              Var(11) == 0,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(0) == Var(5),
+              Var(1) == Var(10),
+              Var(2) == Var(11),
+              Var(3) == Var(8),
+              Var(4) == Var(12))],
+ trans-f = [else ->
+            Or(And(Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)),
+               And(Var(2) < Var(1),
+                   Not(Var(5) == Var(2)),
+                   Var(8) ==
+                   Store(Var(0), Var(7), Var(1) - Var(7)),
+                   Var(15) == Var(7) + 1,
+                   Var(11) == 2*Var(2) + 1,
+                   Var(12) == 2*Var(2) + 2,
+                   Var(13) == Var(2),
+                   Var(13) == Var(3),
+                   Var(13) == Var(4),
+                   Var(14) == Var(0)[Var(2)],
+                   Var(8) ==
+                   Store(Var(0), Var(2), Var(0)[Var(5)]),
+                   Var(8) == Store(Var(0), Var(5), Var(6)),
+                   Var(10) == Var(5),
+                   Var(10) == Var(1),
+                   Var(9) == Var(1)),
+               And(Var(2) < Var(1),
+                   Not(Not(Var(5) == Var(2))),
+                   Var(8) == Var(0),
+                   Var(9) == Var(1),
+                   Var(10) == Var(2),
+                   Var(11) == Var(3),
+                   Var(12) == Var(4),
+                   Var(13) == Var(5),
+                   Var(14) == Var(6),
+                   Var(15) == Var(7)))],
+ trans-f = [else ->
+            Or(And(Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)),
+               And(Var(1) < Var(0),
+                   Var(2)[Var(1)] == Var(3),
+                   Var(7) == Store(Var(2), Var(1), 0),
+                   Var(6) == Var(1) + 1,
+                   Var(9) == 1,
+                   Var(6) == Var(1) + 1,
+                   Var(5) == Var(0),
+                   Var(8) == Var(3)),
+               And(Var(1) < Var(0),
+                   Not(Var(2)[Var(1)] == Var(3)),
+                   Var(5) == Var(0),
+                   Var(6) == Var(1),
+                   Var(7) == Var(2),
+                   Var(8) == Var(3),
+                   Var(9) == Var(4)))],
+ pre-f = [else ->
+          And(Var(6) >= 0,
+              Var(6) <= 100,
+              Var(7) >= 0,
+              Var(7) <= 100,
+              Var(12) == 0,
+              Var(13) == 0,
+              Var(14) == 0,
+              Var(15) == 0,
+              Var(0) == Var(6),
+              Var(1) == Var(7),
+              Var(2) == Var(15),
+              Var(3) == Var(13),
+              Var(4) == Var(10),
+              Var(5) == Var(11))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5),
+                      Var(6) == Var(6))),
+              Not(And(Not(Var(1) < Var(2)))))],
+ post-f = [else ->
+           Or(Not(And(Var(0) == Var(0),
+                      Var(1) == Var(1),
+                      Var(2) == Var(2),
+                      Var(3) == Var(3),
+                      Var(4) == Var(4),
+                      Var(5) == Var(5))),
+              Not(And(Not(Var(1) < Var(0)))))],
+ pre-f = [else ->
+          And(Var(9) > 0,
+              Var(9) <= 1000,
+              Var(16) == 0,
+              Var(17) == 0,
+              Var(0) == Var(8),
+              Var(1) == Var(9),
+              Var(2) == Var(17),
+              Var(3) == Var(11),
+              Var(4) == Var(12),
+              Var(5) == Var(13),
+              Var(6) == Var(14),
+              Var(7) == Var(16))],
+ trans-f = [else ->
+            Or(And(Var(7) == Var(0),
+                   Var(8) == Var(1),
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+                   Var(11) == Var(4),
+                   Var(12) == Var(5),
+                   Var(13) == Var(6)),
+               And(Var(1) < Var(2),
+                   Var(7) == Store(Var(0), Var(4), Var(4)),
+                   Var(11) == Var(4) + 1,
+                   Var(12) == Var(0)[Var(1)],
+                   Var(8) == Var(1) + 1,
+                   Var(9) == Var(2),
+                   Var(10) == Var(3),
+...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count >= 1))) && (n >= 0 && n <= 1000) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count == (sum(k; (0 <= k && k < i && a[k] > threshold)))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) ==> (a[t] == t)) && (forall t; (0 <= t && t < i) ==> ((a[t] > threshold) ==> (count == sum(k; (0 <= k && k < i && a[k] > threshold))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i && a[t] > threshold) && (count == sum(k; (0 <= k && k < i && a[k] > threshold)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i && a[t] > threshold) && (exists j; (0 <= j && j < i && a[j] > threshold && count == sum(k; (0 <= k && k < i && a[k] > threshold))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i && a[t] > threshold) && (count == sum(k; (0 <= k && k < i && a[k] > threshold)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i && a[t] > threshold) && (count == sum(k; (0 <= k && k < i && a[k] > threshold)))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((i >= 0 && i <= n) && (count >= 0 && count <= n) && (forall t; (0 <= t && t < i) && (a[t] == t)) && (forall t; (0 <= t && t < i && a[t] > threshold) && (sum(k; (0 <= k && k < i && a[k] > threshold)) == count)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:176.01s

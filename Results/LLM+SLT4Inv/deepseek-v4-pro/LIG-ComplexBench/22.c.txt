@@ -1,0 +1,14 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 22.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((xi > 0) && (A * xi < 2))
+Convert to SMT-Lib2:
+(assert (and (> xi 0) (< (* A xi) 2)))
+Verification:
+(assert (and (> xi 0) (< (* A xi) 2)))
+Verification Successfully
+the total time cost:85.23s

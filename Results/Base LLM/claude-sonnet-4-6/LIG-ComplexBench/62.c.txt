@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 62.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n_caracter && cont_aux >= 0 && cont_aux <= i * (MAX/2) && (i == 0 || cont_aux <= cont + (MAX/2)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n_caracter)) (>= cont_aux 0)) (<= cont_aux (* i (/ MAX 2)))) (or (= i 0) (<= cont_aux (+ cont (/ MAX 2))))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n_caracter)) (>= cont_aux 0)) (<= cont_aux (* i (/ MAX 2)))) (or (= i 0) (<= cont_aux (+ cont (/ MAX 2))))))
+Verification Successfully
+the total time cost:5.91s

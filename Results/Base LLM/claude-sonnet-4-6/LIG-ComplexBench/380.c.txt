@@ -1,0 +1,226 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 380.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (\forall int t; (0 <= t && t < w.front) ==> visited[w.q[t]] == true) && (\forall int t; (0 <= t && t < n && visited[t] == true) ==> (t < w.rear)) && (\forall int t; (0 <= t && t < w.rear) ==> (w.q[t] >= 0 && w.q[t] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]])) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]])) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert(w.front >= 0 && w.front <= w.rear && w.rear <= n && w.visited_count == w.front && w.visited_count <= n && g.edge_count == (n > 0 ? n - 1 : 0) && (w.front == 0 || (w.front > 0 && visited[w.q[0]] == true)) && (w.front == 0 || (w.front > 0 && w.q[0] >= 0 && w.q[0] < n)) && (w.rear == 0 || (w.rear > 0 && visited[w.q[w.rear - 1]] == true)) && (w.rear == 0 || (w.rear > 0 && w.q[w.rear - 1] >= 0 && w.q[w.rear - 1] < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:188.69s

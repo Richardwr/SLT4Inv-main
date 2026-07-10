@@ -1,0 +1,228 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 198.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((\forall int t; (0 <= t && t < i) ==> (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)) && (0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && !(entries[t].index < 0 || entries[t].index >= n)) ==> safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) ==> !(entries[t].index < 0 || entries[t].index >= n))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((0 <= i && i <= n) && (\forall int t; (0 <= t && t < i) ==> (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) ==> safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) ==> (entries[t].index >= 0 && entries[t].index < n))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n && entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < i) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 9
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < n) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 10
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < n) (entries[t].index == t && entries[t].value == 1 && dense[t] == 1)) && (\forall int t; (0 <= t && t < n) (entries[t].index >= 0 && entries[t].index < MAX_N)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 11
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < n) (entries[t].index == t)) && (\forall int t; (0 <= t && t < n) (entries[t].value == 1)) && (\forall int t; (0 <= t && t < n) (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 12
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < n) (entries[t].index >= 0 && entries[t].index < n)) && (\forall int t; (0 <= t && t < n) (entries[t].value == 1)) && (\forall int t; (0 <= t && t < n) (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 13
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (\sum int t; (0 <= t && t < i && entries[t].index >= 0 && entries[t].index < n) safe_mul(entries[t].value, dense[entries[t].index]))) && (index_ok == (\forall int t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n))) && (\forall int t; (0 <= t && t < n) (entries[t].index >= 0 && entries[t].index < n)) && (\forall int t; (0 <= t && t < n) (entries[t].value == 1)) && (\forall int t; (0 <= t && t < n) (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 14
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == (i)) && (index_ok == true) && (
+orall int t; (0 <= t && t < n) (entries[t].value == 1)) && (
+orall int t; (0 <= t && t < n) (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 15
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot == i) && (index_ok == true) && (forall int t; (0 <= t && t < n) && (entries[t].value == 1)) && (forall int t; (0 <= t && t < n) && (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 16
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot >= 0) && (index_ok == true) && (forall t; (0 <= t && t < n) ==> (entries[t].value == 1)) && (forall t; (0 <= t && t < n) ==> (dense[t] == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 17
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot >= 0) && (index_ok == true) && (forall t; (0 <= t && t < n) ==> (entries[t].value == 1)) && (forall t; (0 <= t && t < n) ==> (dense[t] == 1)) && (forall t; (0 <= t && t < i) ==> (entries[t].index >= 0 && entries[t].index < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 18
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot >= 0) && (index_ok == true) && (forall t; (0 <= t && t < n) && (entries[t].value == 1)) && (forall t; (0 <= t && t < n) && (dense[t] == 1)) && (forall t; (0 <= t && t < i) && (entries[t].index >= 0) && (entries[t].index < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 19
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot >= 0) && (index_ok == true) && (forall t; (0 <= t && t < n) && (entries[t].value == 1 && entries[t].index >= 0 && entries[t].index < n)) && (forall t; (0 <= t && t < n) && (dense[t] == 1)) && (forall t; (0 <= t && t < i) && (entries[t].index >= 0 && entries[t].index < n)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 20
+Candidate Invariant:
+assert((0 <= i && i <= n) && (dot >= 0) && (index_ok == true) && (forall t; (0 <= t && t < n) (entries[t].value == 1 && entries[t].index >= 0 && entries[t].index < n)) && (forall t; (0 <= t && t < n) (dense[t] == 1)) && (forall t; (0 <= t && t < i) (entries[t].index >= 0 && entries[t].index < n)) && (forall t; (0 <= t && t < i) (entries[t].value == 1)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+Reach max iteration limit: 20
+the total time cost:291.58s

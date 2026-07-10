@@ -1,0 +1,36 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 386.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && (forall int t; (t >= 0 && t < n) ==> vc[t].score == 3))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && valid_count >= 0 && valid_count <= i && score_sum >= 0 && score_sum <= 3*i && (all_valid == true || valid_count < i) && (forall int t; (t >= 0 && t < i) ==> (vc[t].score == 3 && vc[t].valid == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && valid_count == i && score_sum == 3*i && all_valid == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification Successfully
+the total time cost:72.71s

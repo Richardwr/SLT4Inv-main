@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 272.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((\forall int t; (0 <= t && t < n) ==> (a[t] == t && b[t] == 0)))
+Convert to SMT-Lib2:
+(assert (forall ((t Int)) (=> (and (<= 0 t) (< t n)) (and (= (select a t) t) (= (select b t) 0)))))
+Verification:
+(assert (forall ((t Int)) (=> (and (<= 0 t) (< t n)) (and (= (select a t) t) (= (select b t) 0)))))
+Verification Successfully
+the total time cost:25.98s

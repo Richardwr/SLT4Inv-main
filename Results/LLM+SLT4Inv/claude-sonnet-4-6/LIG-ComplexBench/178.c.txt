@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 178.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && even_sum >= 0 && odd_sum >= 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i 0) (<= i n)) (>= even_sum 0)) (>= odd_sum 0)))
+Verification:
+(assert (and (and (and (>= i 0) (<= i n)) (>= even_sum 0)) (>= odd_sum 0)))
+Verification Successfully
+the total time cost:45.69s

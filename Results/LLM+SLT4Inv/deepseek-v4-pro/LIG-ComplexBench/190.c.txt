@@ -1,0 +1,52 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 190.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert( (0 <= i && i <= n) && (forall k. 0 <= k < i -> stats.row_sum[k] == m) && (forall k. 0 <= k < m -> stats.col_sum[k] == i) && stats.nonnegative && (forall k,l. 0 <= k < n && 0 <= l < m -> a[k][l] == 1) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert( (0 <= i && i <= n) && (forall k. !(0 <= k && k < i) || (stats.row_sum[k] == m)) && (forall k. !(0 <= k && k < m) || (stats.col_sum[k] == i)) && stats.nonnegative && (forall k,l. !(0 <= k && k < n && 0 <= l && l < m) || (a[k][l] == 1)) )
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= i && i <= n) && (forall k. ( !(0 <= k && k < i) || (stats.row_sum[k] == m) )) && (forall j. ( !(0 <= j && j < m) || (stats.col_sum[j] == i) )) && stats.nonnegative && (forall k. (forall l. ( !(0 <= k && k < n && 0 <= l && l < m) || (a[k][l] == 1) ))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= i && i <= n) && (forall k : ( !(0 <= k && k < i) || (stats.row_sum[k] == m) )) && (forall j : ( !(0 <= j && j < m) || (stats.col_sum[j] == i) )) && stats.nonnegative && (forall k : (forall l : ( !(0 <= k && k < n && 0 <= l && l < m) || (a[k][l] == 1) ))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Timeout: LLM call exceeded 47.4 seconds.
+the total time cost:300.06s

@@ -1,0 +1,25 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 18.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(e >= 0 ==> (x >= 1.f && e >= 0)) && assert(e < 0 ==> (x > 0.f && e < 0)) && assert(dd >= 1.f ==> (r > 0.f && x >= 1)) && assert(dd < 1.f ==> (r > 0.f && x <= 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((e >= 0 && x >= 1.0 && x > 0.0) || (e < 0 && x > 0.0 && x <= 1.0))
+Convert to SMT-Lib2:
+(assert (or (and (and (>= e 0) (>= x 1.0)) (> x 0.0)) (and (and (< e 0) (> x 0.0)) (<= x 1.0))))
+Verification:
+(assert (or (and (and (>= e 0) (>= x 1.0)) (> x 0.0)) (and (and (< e 0) (> x 0.0)) (<= x 1.0))))
+Verification Successfully
+the total time cost:13.42s

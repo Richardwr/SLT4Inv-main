@@ -1,0 +1,8 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 195.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Error: ValueError('No candidate invariant found in LLM response.')
+the total time cost:56.31s

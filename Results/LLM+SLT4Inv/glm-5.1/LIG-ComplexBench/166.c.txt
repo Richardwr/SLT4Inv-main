@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 166.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(n >= 0 && n <= 100 && i >= 0 && i <= n && sum == i && (\forall int k; (0 <= k && k < n) ==> a[k][k] == 1))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= n 0) (<= n 100)) (>= i 0)) (<= i n)) (= sum i)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select (select a k) k) 1)))))
+Verification:
+(assert (and (and (and (and (and (>= n 0) (<= n 100)) (>= i 0)) (<= i n)) (= sum i)) (forall ((k Int)) (=> (and (<= 0 k) (< k n)) (= (select (select a k) k) 1)))))
+Verification Successfully
+the total time cost:95.30s

@@ -1,0 +1,36 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 197.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= -1 && i <= n && (i >= 0 ==> (value >= 1 && value <= multiply_add(0, x, 1) * (n - i + 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= -1 && i <= n && (i < n || value == 0) && (i < n && x >= 1 ? value >= 1 : 1 == 1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= -1 && i <= n && (i == n || value >= 1) && value >= 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= i (- 0 1)) (<= i n)) (or (= i n) (>= value 1))) (>= value 0)))
+Verification:
+(assert (and (and (and (>= i (- 0 1)) (<= i n)) (or (= i n) (>= value 1))) (>= value 0)))
+Verification Successfully
+the total time cost:30.47s

@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 183.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(count >= 0 && count <= n && top >= 0 && top <= MAX_SIZE && (count + top <= n || (count > 0 && top == 0)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= count 0) (<= count n)) (>= top 0)) (<= top MAX_SIZE)) (or (<= (+ count top) n) (and (> count 0) (= top 0)))))
+Verification:
+(assert (and (and (and (and (>= count 0) (<= count n)) (>= top 0)) (<= top MAX_SIZE)) (or (<= (+ count top) n) (and (> count 0) (= top 0)))))
+Verification Successfully
+the total time cost:7.19s

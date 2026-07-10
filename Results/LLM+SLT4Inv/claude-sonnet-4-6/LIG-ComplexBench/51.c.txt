@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 51.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(\forall int t; (0 <= t && t < k) ==> (matriz[j][t] <= maior))
+Convert to SMT-Lib2:
+(assert (forall ((t Int)) (=> (and (<= 0 t) (< t k)) (<= (select (select matriz j) t) maior))))
+Verification:
+(assert (forall ((t Int)) (=> (and (<= 0 t) (< t k)) (<= (select (select matriz j) t) maior))))
+Verification Successfully
+the total time cost:9.36s

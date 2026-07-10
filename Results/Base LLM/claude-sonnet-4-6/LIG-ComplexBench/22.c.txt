@@ -1,0 +1,36 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 22.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((cond == 0 || cond == 1) && (xi > 0) && (xsi >= 0 || cond == 1) && (temp >= -1e-10 && temp <= 1e-10 || cond == 1))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(((cond == 0) || (cond == 1)) && (xi > 0.0) && (xi < 1.0) && ((cond == 0) || (xsi > 0.0)) && ((cond == 0) || ((temp >= -1e-10) && (temp <= 1e-10)) || ((temp < -1e-10) || (temp > 1e-10))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(((cond == 0) || (cond == 1)) && (xi > 0.0) && (xi <= 1.0) && (xi >= 0.03))
+Convert to SMT-Lib2:
+(assert (and (and (and (or (= cond 0) (= cond 1)) (> xi 0.0)) (<= xi 1.0)) (>= xi 0.03)))
+Verification:
+(assert (and (and (and (or (= cond 0) (= cond 1)) (> xi 0.0)) (<= xi 1.0)) (>= xi 0.03)))
+Verification Successfully
+the total time cost:35.02s

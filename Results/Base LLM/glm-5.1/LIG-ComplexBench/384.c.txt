@@ -1,0 +1,30 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 384.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(pool.used_count == alloc_count && pool.free_count + alloc_count == n && pool.ok == true && alloc_count >= 0 && alloc_count <= n && ((pool.free_head == -1 && pool.free_count == 0) || (pool.free_head != -1 && pool.free_count > 0)) && (\forall int j; 0 <= j && j < alloc_count ==> pool.block[j].used == true) && (\forall int j; alloc_count <= j && j < n ==> pool.block[j].used == false))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(pool.used_count == alloc_count && pool.free_count + alloc_count == n && pool.ok == true && alloc_count >= 0 && alloc_count <= n && (pool.free_head == -1 || pool.free_head == alloc_count) && (\forall int j; !(0 <= j && j < alloc_count) || pool.block[j].used == true) && (\forall int j; !(alloc_count <= j && j < n) || pool.block[j].used == false))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Timeout: LLM call exceeded 29.3 seconds.
+the total time cost:300.04s

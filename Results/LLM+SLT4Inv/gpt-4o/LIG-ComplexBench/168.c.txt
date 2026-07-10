@@ -1,0 +1,14 @@
+================================================================================
+Model: gpt-4o
+Dataset：LIG-ComplexBench
+Begin 168.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((0 <= i) && (i <= n))
+Convert to SMT-Lib2:
+(assert (and (<= 0 i) (<= i n)))
+Verification:
+(assert (and (<= 0 i) (<= i n)))
+Verification Successfully
+the total time cost:10.90s

@@ -1,0 +1,14 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 309.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(g >= 0 && g <= ng && grand_total == g * ni && active_total == g * ni && all_ok == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification:
+(assert (and (and (and (and (>= g 0) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification Successfully
+the total time cost:94.51s

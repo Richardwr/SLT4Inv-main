@@ -1,0 +1,92 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 318.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (
+orall int t; (0 <= t && t < g) ==> (groups[t].sum == ni && groups[t].active_count == ni)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (forall int t; (0 <= t && t < g) ==> (groups[t].sum == ni && groups[t].active_count == ni && groups[t].ok == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (forall int t; ((t < 0 || t >= g) || (groups[t].sum == ni && groups[t].active_count == ni && groups[t].ok == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (forall int t; (t < 0 || t >= g || (groups[t].sum == ni && groups[t].active_count == ni && groups[t].ok == true))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 5
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (forall int t; (0 <= t && t < g); (groups[t].sum == ni && groups[t].active_count == ni && groups[t].ok == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 6
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && (forall int t; (0 <= t && t < g) ==> (groups[t].sum == ni && groups[t].active_count == ni && groups[t].ok == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 7
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true) && ((g == 0) || (g > 0 && groups[0].sum == ni && groups[0].active_count == ni && groups[0].ok == true)) && ((g <= 1) || (g > 1 && groups[1].sum == ni && groups[1].active_count == ni && groups[1].ok == true)))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 8
+Candidate Invariant:
+assert((0 <= g && g <= ng) && (grand_total == g * ni) && (active_total == g * ni) && (all_ok == true))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 g) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification:
+(assert (and (and (and (and (<= 0 g) (<= g ng)) (= grand_total (* g ni))) (= active_total (* g ni))) (= all_ok true)))
+Verification Successfully
+the total time cost:141.09s

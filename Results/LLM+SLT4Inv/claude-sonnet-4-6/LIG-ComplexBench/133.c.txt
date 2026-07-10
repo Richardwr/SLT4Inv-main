@@ -1,0 +1,14 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 133.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(count >= 0 && count <= n && (curr == 0 || count < n))
+Convert to SMT-Lib2:
+(assert (and (and (>= count 0) (<= count n)) (or (= curr 0) (< count n))))
+Verification:
+(assert (and (and (>= count 0) (<= count n)) (or (= curr 0) (< count n))))
+Verification Successfully
+the total time cost:32.20s

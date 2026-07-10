@@ -1,0 +1,25 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 314.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(0 <= i && i <= n && valid_count == i && score_sum == 3 * i && all_valid == true && (\forall int k; 0 <= k && k < i ==> vc[k].score == 3 && vc[k].valid == true))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(0 <= i && i <= n && valid_count == i && score_sum == 3 * i && all_valid == true)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification:
+(assert (and (and (and (and (<= 0 i) (<= i n)) (= valid_count i)) (= score_sum (* 3 i))) (= all_valid true)))
+Verification Successfully
+the total time cost:77.36s

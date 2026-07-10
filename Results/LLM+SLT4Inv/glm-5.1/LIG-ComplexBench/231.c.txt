@@ -1,0 +1,36 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 231.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(i >= 0 && i <= n && st.nonnegative == true && st.total >= 0 && (forall k: 0 <= k && k < i ==> st.row_sum[k] >= 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(i >= 0 && i <= n && st.nonnegative == true && st.total >= 0 && forall(k, 0 <= k && k < i, st.row_sum[k] >= 0))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(i >= 0 && i <= n && nonnegative == true && total >= 0 && forall(k, 0 <= k && k < i, row_sum[k] >= 0))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= nonnegative true)) (>= total 0)) (forall ((k Int)) (and (<= 0 k) (< k i)))))
+Verification:
+(assert (and (and (and (and (>= i 0) (<= i n)) (= nonnegative true)) (>= total 0)) (forall ((k Int)) (and (<= 0 k) (< k i)))))
+Verification Successfully
+the total time cost:293.93s

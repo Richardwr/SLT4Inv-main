@@ -1,0 +1,41 @@
+================================================================================
+Model: deepseek-v4-pro
+Dataset：LIG-ComplexBench
+Begin 375.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert (pool.used_count == alloc_count && pool.free_count == n - alloc_count && alloc_count >= 0 && alloc_count <= n && pool.ok == true && ((alloc_count < n && pool.free_head == alloc_count) || (alloc_count >= n && pool.free_head == -1)) && (forall int i; 0 <= i && i < n ==> (pool.block[i].id == i && ((i+1 < n && pool.block[i].next == i+1) || (i+1 >= n && pool.block[i].next == -1)) && (i < alloc_count ==> pool.block[i].used == true) && (i >= alloc_count ==> pool.block[i].used == false))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(pool.used_count == alloc_count && pool.free_count == n - alloc_count && alloc_count >= 0 && alloc_count <= n && pool.ok == true && ((alloc_count < n && pool.free_head == alloc_count) || (alloc_count >= n && pool.free_head == -1)) && (forall i; (i < 0 || i >= n || (pool.block[i].id == i && ((i+1 < n && pool.block[i].next == i+1) || (i+1 >= n && pool.block[i].next == -1)) && (pool.block[i].used == (i < alloc_count))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(pool.used_count == alloc_count && pool.free_count == n - alloc_count && alloc_count >= 0 && alloc_count <= n && pool.ok == true && ((alloc_count < n && pool.free_head == alloc_count) || (alloc_count >= n && pool.free_head == -1)) && (forall int i; (i < 0 || i >= n || (pool.block[i].id == i && ((i+1 < n && pool.block[i].next == i+1) || (i+1 >= n && pool.block[i].next == -1)) && (pool.block[i].used == (i < alloc_count))))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Timeout: LLM call exceeded 47.6 seconds.
+the total time cost:300.06s

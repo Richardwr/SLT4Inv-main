@@ -1,0 +1,36 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 39.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(k >= 0 && i == k * j)
+Convert to SMT-Lib2:
+(assert (and (>= k 0) (= i (* k j))))
+Verification:
+(assert (and (>= k 0) (= i (* k j))))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0, n = -8, i = -3, k = 3, j = -1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(k >= 0 && i == k * j && j > 0 && n > 0)
+Convert to SMT-Lib2:
+(assert (and (and (and (>= k 0) (= i (* k j))) (> j 0)) (> n 0)))
+Verification:
+(assert (and (and (and (>= k 0) (= i (* k j))) (> j 0)) (> n 0)))
+Failure Type: POST_FAILURE
+Verifiy Failed , the CounterExample :
+[NULL = 0, i = 7, k = 7, n = 5, j = 1]
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(k >= 0 && i == k * j && j > 0 && n > 0 && i < n + j)
+Convert to SMT-Lib2:
+(assert (and (and (and (and (>= k 0) (= i (* k j))) (> j 0)) (> n 0)) (< i (+ n j))))
+Verification:
+(assert (and (and (and (and (>= k 0) (= i (* k j))) (> j 0)) (> n 0)) (< i (+ n j))))
+Verification Successfully
+the total time cost:249.00s

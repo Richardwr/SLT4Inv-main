@@ -1,0 +1,41 @@
+================================================================================
+Model: glm-5.1
+Dataset：LIG-ComplexBench
+Begin 297.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert(k >= 1 && k <= LOG && i >= 0 && sp.built >= 0 && n > 0 && n <= MAX_N && (\forall int t; 0 <= t && t < n ==> a[t] == t) && (\forall int t; 0 <= t && t < n ==> sp.st[0][t] == t))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert(k >= 1 && k <= LOG && i >= 0 && sp.built >= 0 && n > 0 && n <= MAX_N && (\forall int t; t < 0 || t >= n || a[t] == t) && (\forall int t; t < 0 || t >= n || sp.st[0][t] == t))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert(k >= 1 && k <= LOG && i >= 0 && sp.built >= 0 && n > 0 && n <= MAX_N)
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 4
+Timeout: LLM call exceeded 43.6 seconds.
+the total time cost:300.07s

@@ -1,0 +1,39 @@
+================================================================================
+Model: claude-sonnet-4-6
+Dataset：LIG-ComplexBench
+Begin 199.c...
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 1
+Candidate Invariant:
+assert((i >= 0) && (i <= n) && (d >= 0) && (d <= days) && (total_sold >= 0) && (total_sold <= i * days) && (
+orall int t; (0 <= t && t < i) ==> (items[t].stock == 0)) && (
+orall int t; (0 <= t && t < i) ==> (
+orall int j; (0 <= j && j < days) ==> (items[t].sold[j] == 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 2
+Candidate Invariant:
+assert((i >= 0) && (i <= n) && (d >= 0) && (d <= days) && (total_sold >= 0) && (total_sold == i * days + d) && (all_valid == true) && (forall int t; (0 <= t && t < i) ==> (items[t].stock == 0)) && (forall int t; (0 <= t && t < n) ==> (forall int j; (0 <= j && j < days) ==> (items[t].sold[j] == 1))))
+Convert to SMT-Lib2:
+(assert = (0 0))
+Verification:
+(assert = (0 0))
+Failure Type: UNKNOWN_FAILURE
+Verifiy Failed , the CounterExample :
+Invariant conversion to SMT-LIB2 failed.
+-----------------------------------------------------------------------------------------------------------------
+Iteration Num. : 3
+Candidate Invariant:
+assert((i >= 0) && (i <= n) && (total_sold >= 0) && (total_sold <= n * days) && (all_valid == true) && ((i < n) || (total_sold == n * days)))
+Convert to SMT-Lib2:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= total_sold 0)) (<= total_sold (* n days))) (= all_valid true)) (or (< i n) (= total_sold (* n days)))))
+Verification:
+(assert (and (and (and (and (and (>= i 0) (<= i n)) (>= total_sold 0)) (<= total_sold (* n days))) (= all_valid true)) (or (< i n) (= total_sold (* n days)))))
+Verification Successfully
+the total time cost:64.41s
