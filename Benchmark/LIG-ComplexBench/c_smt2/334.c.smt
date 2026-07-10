@@ -1,0 +1,183 @@
+(set-logic ALL)
+
+( declare-const NULL Int )
+( assert ( = NULL 0 ) )
+
+( declare-const field_ways ( Array Int Int ) )
+( declare-const field_ways! ( Array Int Int ) )
+( declare-const field_blocked ( Array Int Int ) )
+( declare-const field_blocked! ( Array Int Int ) )
+( declare-const field_computed ( Array Int Int ) )
+( declare-const field_computed! ( Array Int Int ) )
+( declare-const field_reachable ( Array Int Int ) )
+( declare-const field_reachable! ( Array Int Int ) )
+( declare-const field_ok ( Array Int Int ) )
+( declare-const field_ok! ( Array Int Int ) )
+( declare-const grid ( Array Int Int ) )
+( declare-const grid! ( Array Int Int ) )
+( declare-const n Int )
+( declare-const n! Int )
+( declare-const m Int )
+( declare-const m! Int )
+( declare-const i Int )
+( declare-const i! Int )
+( declare-const j Int )
+( declare-const j! Int )
+( declare-const st Int )
+( declare-const st! Int )
+
+( declare-const field_ways_0 ( Array Int Int ) )
+( declare-const field_blocked_0 ( Array Int Int ) )
+( declare-const field_computed_0 ( Array Int Int ) )
+( declare-const field_reachable_0 ( Array Int Int ) )
+( declare-const field_ok_0 ( Array Int Int ) )
+( declare-const grid_0 ( Array Int Int ) )
+( declare-const n_0 Int )
+( declare-const m_0 Int )
+( declare-const i_0 Int )
+( declare-const j_0 Int )
+( declare-const st_0 Int )
+( declare-const i_1 Int )
+( declare-const j_1 Int )
+( declare-const field_ways_1 ( Array Int Int ) )
+( declare-const field_computed_1 ( Array Int Int ) )
+( declare-const field_reachable_1 ( Array Int Int ) )
+( declare-const field_ok_1 ( Array Int Int ) )
+( declare-const i_2 Int )
+
+( define-fun inv-f( ( field_ways ( Array Int Int ) )( field_blocked ( Array Int Int ) )( field_computed ( Array Int Int ) )( field_reachable ( Array Int Int ) )( field_ok ( Array Int Int ) )( grid ( Array Int Int ) )( n Int )( m Int )( i Int )( j Int )( st Int ) ) Bool
+SPLIT_HERE_asdfghjklzxcvbnmqwertyuiop
+)
+
+( define-fun pre-f ( ( field_ways ( Array Int Int ) )( field_blocked ( Array Int Int ) )( field_computed ( Array Int Int ) )( field_reachable ( Array Int Int ) )( field_ok ( Array Int Int ) )( grid ( Array Int Int ) )( n Int )( m Int )( i Int )( j Int )( st Int )( field_ways_0 ( Array Int Int ) )( field_blocked_0 ( Array Int Int ) )( field_computed_0 ( Array Int Int ) )( field_reachable_0 ( Array Int Int ) )( field_ok_0 ( Array Int Int ) )( grid_0 ( Array Int Int ) )( n_0 Int )( m_0 Int )( i_0 Int )( j_0 Int )( st_0 Int )( i_1 Int )( j_1 Int )( field_ways_1 ( Array Int Int ) )( field_computed_1 ( Array Int Int ) )( field_reachable_1 ( Array Int Int ) )( field_ok_1 ( Array Int Int ) )( i_2 Int ) ) Bool
+	( and
+		( > n_0 0 )
+		( <= n_0 60 )
+		( > m_0 0 )
+		( <= m_0 60 )
+		( = i_1 0 )
+		( = j_1 0 )
+		( = field_ways_1 ( store field_ways_0 ( select ( select grid_0 0 ) 0 ) 1 ) )
+		( = field_computed_1 ( store field_computed_0 st_0 0 ) )
+		( = field_reachable_1 ( store field_reachable_0 st_0 0 ) )
+		( = field_ok_1 ( store field_ok_0 st_0 1 ) )
+		( = i_2 0 )
+		( = field_ways field_ways_1 )
+		( = field_blocked field_blocked_0 )
+		( = field_computed field_computed_1 )
+		( = field_reachable field_reachable_1 )
+		( = field_ok field_ok_1 )
+		( = grid grid_0 )
+		( = n n_0 )
+		( = m m_0 )
+		( = i i_2 )
+		( = j j_1 )
+		( = st st_0 )
+	)
+)
+
+( define-fun trans-f ( ( field_ways ( Array Int Int ) )( field_blocked ( Array Int Int ) )( field_computed ( Array Int Int ) )( field_reachable ( Array Int Int ) )( field_ok ( Array Int Int ) )( grid ( Array Int Int ) )( n Int )( m Int )( i Int )( j Int )( st Int )( field_ways! ( Array Int Int ) )( field_blocked! ( Array Int Int ) )( field_computed! ( Array Int Int ) )( field_reachable! ( Array Int Int ) )( field_ok! ( Array Int Int ) )( grid! ( Array Int Int ) )( n! Int )( m! Int )( i! Int )( j! Int )( st! Int )( field_ways_0 ( Array Int Int ) )( field_blocked_0 ( Array Int Int ) )( field_computed_0 ( Array Int Int ) )( field_reachable_0 ( Array Int Int ) )( field_ok_0 ( Array Int Int ) )( grid_0 ( Array Int Int ) )( n_0 Int )( m_0 Int )( i_0 Int )( j_0 Int )( st_0 Int )( i_1 Int )( j_1 Int )( field_ways_1 ( Array Int Int ) )( field_computed_1 ( Array Int Int ) )( field_reachable_1 ( Array Int Int ) )( field_ok_1 ( Array Int Int ) )( i_2 Int ) ) Bool
+	( or
+		( and
+			( = field_ways! field_ways )
+			( = field_blocked! field_blocked )
+			( = field_computed! field_computed )
+			( = field_reachable! field_reachable )
+			( = field_ok! field_ok )
+			( = grid! grid )
+			( = n! n )
+			( = m! m )
+			( = i! i )
+			( = j! j )
+			( = st! st )
+		)
+		( and
+			( < j m )
+			( > ( select field_ways ( select ( select grid i ) j ) ) 0 )
+			( = field_ways! ( store field_ways ( select ( select grid i ) j ) 0 ) )
+			( = field_blocked! ( store field_blocked ( select ( select grid i ) j ) 0 ) )
+			( = j! ( + j 1 ) )
+			( = i! ( + i 1 ) )
+			( = j! 0 )
+			( = field_ways! ( store field_ways ( select ( select grid i ) j ) 0 ) )
+			( = field_ways! ( store field_ways ( select ( select grid i ) j ) true ) )
+			( = field_ways! ( store field_ways ( select ( select grid i ) j ) true ) )
+			( = field_ok! ( store field_ok st 0 ) )
+			( = field_reachable! ( store field_reachable st ( + ( select field_reachable st ) 1 ) ) )
+			( = field_computed! ( store field_computed st ( + ( select field_computed st ) 1 ) ) )
+			( = j! ( + j 1 ) )
+			( = i! ( + i 1 ) )
+			( = grid! grid )
+			( = n! n )
+			( = m! m )
+			( = st! st )
+		)
+		( and
+			( < j m )
+			( not ( > ( select field_ways ( select ( select grid i ) j ) ) 0 ) )
+			( = field_ways! field_ways )
+			( = field_blocked! field_blocked )
+			( = field_computed! field_computed )
+			( = field_reachable! field_reachable )
+			( = field_ok! field_ok )
+			( = grid! grid )
+			( = n! n )
+			( = m! m )
+			( = i! i )
+			( = j! j )
+			( = st! st )
+		)
+	)
+)
+
+( define-fun post-f ( ( field_ways ( Array Int Int ) )( field_blocked ( Array Int Int ) )( field_computed ( Array Int Int ) )( field_reachable ( Array Int Int ) )( field_ok ( Array Int Int ) )( grid ( Array Int Int ) )( n Int )( m Int )( i Int )( j Int )( st Int )( field_ways_0 ( Array Int Int ) )( field_blocked_0 ( Array Int Int ) )( field_computed_0 ( Array Int Int ) )( field_reachable_0 ( Array Int Int ) )( field_ok_0 ( Array Int Int ) )( grid_0 ( Array Int Int ) )( n_0 Int )( m_0 Int )( i_0 Int )( j_0 Int )( st_0 Int )( i_1 Int )( j_1 Int )( field_ways_1 ( Array Int Int ) )( field_computed_1 ( Array Int Int ) )( field_reachable_1 ( Array Int Int ) )( field_ok_1 ( Array Int Int ) )( i_2 Int ) ) Bool
+	( or
+		( not
+			( and
+				( = field_ways field_ways )
+				( = field_blocked field_blocked )
+				( = field_computed field_computed )
+				( = field_reachable field_reachable )
+				( = field_ok field_ok )
+				( = grid grid )
+				( = n n )
+				( = m m )
+				( = i i )
+				( = j j )
+				( = st st )
+			)
+		)
+		( not
+			( and
+				( not ( < j m ) )
+			)
+		)
+	)
+)
+
+SPLIT_HERE_asdfghjklzxcvbnmqwertyuiop
+( assert ( not
+	( =>
+		( pre-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st field_ways_0 field_blocked_0 field_computed_0 field_reachable_0 field_ok_0 grid_0 n_0 m_0 i_0 j_0 st_0 i_1 j_1 field_ways_1 field_computed_1 field_reachable_1 field_ok_1 i_2  )
+		( inv-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st )
+	)
+))
+
+SPLIT_HERE_asdfghjklzxcvbnmqwertyuiop
+( assert ( not
+	( =>
+		( and
+			( inv-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st )
+			( trans-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st field_ways! field_blocked! field_computed! field_reachable! field_ok! grid! n! m! i! j! st! field_ways_0 field_blocked_0 field_computed_0 field_reachable_0 field_ok_0 grid_0 n_0 m_0 i_0 j_0 st_0 i_1 j_1 field_ways_1 field_computed_1 field_reachable_1 field_ok_1 i_2 )
+		)
+		( inv-f field_ways! field_blocked! field_computed! field_reachable! field_ok! grid! n! m! i! j! st! )
+	)
+))
+
+SPLIT_HERE_asdfghjklzxcvbnmqwertyuiop
+( assert ( not
+	( =>
+		( inv-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st  )
+		( post-f field_ways field_blocked field_computed field_reachable field_ok grid n m i j st field_ways_0 field_blocked_0 field_computed_0 field_reachable_0 field_ok_0 grid_0 n_0 m_0 i_0 j_0 st_0 i_1 j_1 field_ways_1 field_computed_1 field_reachable_1 field_ok_1 i_2 )
+	)
+))
