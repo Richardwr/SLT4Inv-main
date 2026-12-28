@@ -1,2 +1,2 @@
-# anonymous-SLT4Inv
-POPL 2027 double-blind submission
+# SLT4Inv-main
+This is the SLT4Inv code
